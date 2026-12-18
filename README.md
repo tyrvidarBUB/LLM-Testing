@@ -1,0 +1,18 @@
+# LLM-Testing
+
+LLM testing and benchmarks, organized by GPU family. Each folder holds the
+projects and benchmark runs for one card family.
+
+## MI25 16gb (WX 9100 Flashed) LLM Testing — GFX900
+Instinct MI25 / WX 9100-flashed (gfx900) builds and benchmarks.
+- `MI25_Ruby_Qwen4_GFX900/` — Qwen4-35B-A3B UD-Q4_K_XL Ruby speed run on two MI25s @ 170 W
+- `MI25_Inkling2_Mini_Build/` — Inkling 2 Mini SQv2-20 gfx900 build (2× MI25)
+- `MI25_Bonsai_GFX900/` — gfx900 HIP build of Prism llama.cpp + Bonsai 2.5 27B on one MI25
+- `MI25_Qwen3.8_Flash_Build/` — Qwen3.8 Flash Next IQ3_S build (2× MI25)
+
+## MI50 16-32gb LLM Testing — GFX906
+MI50 / Radeon VII (gfx906) builds and benchmarks.
+- `RadeonVII_Ruby_Inkling2_Mini/` — Inkling 2 Mini GSQ-RCO IQ3_S on one Radeon VII (Ruby gfx906)
+
+---
+Consolidated from separate per-project repos on 2026-12-17; the originals are archived.

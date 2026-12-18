@@ -1,0 +1,15 @@
+# Inkling 2 Mini GSQ-RCO IQ3_S on one Radeon VII
+# Ruby v2.1.0 commit 588a71aae8687a5f1b337c681fc223dcf2facafa
+# models/inkling-2-mini/bench.sh, junction cool-down 40 C, power cap not changed
+# llama.cpp 1.1.1-dev build 12977 commit 1579b0254, Vulkan RADV, Radeon VII only
+# g9-gen saw one device: AMD Radeon VII, gfx906, 16368 MiB
+# 2026-12-14
+== Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf [cap 250 W, junction 22 C]
+llama.cpp pp1556 tg128:  537.89 ± 3.78   34.37 ± 0.38   [cap 250 W, junction 20 C]
+ruby decode r1: decode 128 tokens 1.65 s (77.7 tok/s) [cap 250 W, junction 25 C]
+ruby decode r2: decode 128 tokens 1.65 s (77.6 tok/s) [cap 250 W, junction 22 C]
+ruby decode r3: decode 128 tokens 1.66 s (77.3 tok/s) [cap 250 W, junction 22 C]
+ruby prefill r1: prefill 1556 tokens 6.75 s (230.4 tok/s) [cap 250 W, junction 21 C]
+ruby prefill r2: prefill 1556 tokens 6.76 s (230.1 tok/s) [cap 250 W, junction 22 C]
+ruby prefill r3: prefill 1556 tokens 6.77 s (229.7 tok/s) [cap 250 W, junction 22 C]
+== done

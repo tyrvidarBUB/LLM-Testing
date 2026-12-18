@@ -1,0 +1,74 @@
+== Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf [0d:00.0 cap 170 W junction 19 C; 08:00.0 cap 170 W junction 17 C]
+ruby 1b1e93312ee39ae1cb068523daf5ef39dcbac8ff
+llama.cpp 
+HIP_VISIBLE_DEVICES=1,2 G9_RSPLIT=0,1
+cool-down watches 0000:0d:00.0 and 0000:08:00.0; power cap is not changed
+-- probe -- [0d:00.0 cap 170 W junction 19 C; 08:00.0 cap 170 W junction 16 C]
+probe exit 0
+g9-gen: MTP head: mtp-Qwen4-35B-A3B-1207-Q8_0.gguf (found next to the model) | depth 0 (--mtp), gap 4 (the head file's), draft vocab 65536 (the head file's)
+fit: weights 12.8 GB + buffers 2.1 GB + KV 23 KiB a token x 4096 tokens: 15.0 of 17.1 GB free (most that fits: --ctx 93184)
+g9: row split: half of the heads and of every expert's rows on card 0, half on card 1, the rest on both
+g9: tune tune/Qwen4-35B-A3B-UD-Q4_K_XL.tune: 2 entries
+weights: 555 matrices + 325 arrays, 12.31 GB on the device, 8.5 s
+qwen4: n-gram table Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf, 11.52 GB (host mmap)
+g9: tune tune/Qwen4-35B-A3B-UD-Q4_K_XL.tune: 2 entries
+weights: 555 matrices + 325 arrays, 12.31 GB on the device, 7.8 s
+qwen4: n-gram table Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf, 11.52 GB (host mmap)
+g9-gen: VRAM 13.4 of 17.2 GB in use
+pp512 @ depth 0 run 0: 3.013 s (169.9 tok/s)
+pp512 @ depth 0 run 1: 0.597 s (858.3 tok/s)
+pp512 @ depth 0 run 2: 0.595 s (860.9 tok/s)
+qwen4 ple gather: 5 calls 2560 tokens 62.069 ms (0.0242 ms a token; max call 19.046 ms)
+G9_KV_HOST=unset after probe
+llama.cpp pp512 tg128 begin [0d:00.0 cap 170 W junction 20 C; 08:00.0 cap 170 W junction 17 C]
+llama.cpp pp512 tg128:  142.47 ± 1.07   11.86 ± 0.02   141.51 ± 0.66   11.85 ± 0.02   exit 0 [0d:00.0 cap 170 W junction 20 C; 08:00.0 cap 170 W junction 17 C]
+ruby prefill 512 r1: pp512 @ depth 0 run 2: 0.598 s (855.8 tok/s) exit 0 [0d:00.0 cap 170 W junction 26 C; 08:00.0 cap 170 W junction 18 C] host_kv=0
+ruby prefill 512 r2: pp512 @ depth 0 run 2: 0.594 s (862.7 tok/s) exit 0 [0d:00.0 cap 170 W junction 22 C; 08:00.0 cap 170 W junction 17 C] host_kv=0
+ruby prefill 512 r3: pp512 @ depth 0 run 2: 0.595 s (861.2 tok/s) exit 0 [0d:00.0 cap 170 W junction 21 C; 08:00.0 cap 170 W junction 17 C] host_kv=0
+ruby decode mtp 0 r1: decode 128 tokens 1.30 s (98.2 tok/s) exit 0 [0d:00.0 cap 170 W junction 20 C; 08:00.0 cap 170 W junction 18 C] host_kv=0
+ruby decode mtp 0 r2: decode 128 tokens 1.30 s (98.5 tok/s) exit 0 [0d:00.0 cap 170 W junction 21 C; 08:00.0 cap 170 W junction 17 C] host_kv=0
+ruby decode mtp 0 r3: decode 128 tokens 1.30 s (98.5 tok/s) exit 0 [0d:00.0 cap 170 W junction 20 C; 08:00.0 cap 170 W junction 17 C] host_kv=0
+ruby decode mtp 1 r1: decode 128 tokens 1.03 s (124.1 tok/s) exit 0 [0d:00.0 cap 170 W junction 20 C; 08:00.0 cap 170 W junction 17 C] host_kv=0
+ruby decode mtp 1 r2: decode 128 tokens 1.02 s (125.6 tok/s) exit 0 [0d:00.0 cap 170 W junction 20 C; 08:00.0 cap 170 W junction 17 C] host_kv=0
+ruby decode mtp 1 r3: decode 128 tokens 1.02 s (125.8 tok/s) exit 0 [0d:00.0 cap 170 W junction 20 C; 08:00.0 cap 170 W junction 17 C] host_kv=0
+== done [0d:00.0 cap 170 W junction 25 C; 08:00.0 cap 170 W junction 27 C]
+EXIT:0
+
+== llama.cpp -dev Vulkan1,Vulkan2 (this llama-bench sweeps one device at a time) ==
+load_backend: loaded RPC backend from libggml-rpc.so
+ggml_vulkan: Found 4 Vulkan devices:
+ggml_vulkan: 0 = Quadro P2000 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 0 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: none
+ggml_vulkan: 1 = AMD Radeon Pro WX 9100 (RADV VEGA10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 0 | matrix cores: none
+ggml_vulkan: 2 = AMD Radeon Pro WX 9100 (RADV VEGA10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 0 | matrix cores: none
+ggml_vulkan: 3 = AMD Instinct MI60 / MI50 (RADV VEGA20) (radv) | uma: 0 | rebar: 1 | fp16: dot2 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: none
+load_backend: loaded Vulkan backend from libggml-vulkan.so
+load_backend: loaded CPU backend from libggml-cpu-haswell.so
+| model                          |       size |     params | backend    | ngl |  fa | dev          | ot                    |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | ------------ | --------------------- | --------------: | -------------------: |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     |  99 |   1 | Vulkan1      | per_layer_token_embd=CPU |           pp512 |        142.47 ± 1.07 |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     |  99 |   1 | Vulkan1      | per_layer_token_embd=CPU |           tg128 |         11.86 ± 0.02 |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     |  99 |   1 | Vulkan2      | per_layer_token_embd=CPU |           pp512 |        141.51 ± 0.66 |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     |  99 |   1 | Vulkan2      | per_layer_token_embd=CPU |           tg128 |         11.85 ± 0.02 |
+
+build: 1579b0254 (12977)
+
+== llama.cpp -dev Vulkan1/Vulkan2 (one device list, default layer split) ==
+load_backend: loaded RPC backend from libggml-rpc.so
+ggml_vulkan: Found 4 Vulkan devices:
+ggml_vulkan: 0 = Quadro P2000 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 0 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: none
+ggml_vulkan: 1 = AMD Radeon Pro WX 9100 (RADV VEGA10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 0 | matrix cores: none
+ggml_vulkan: 2 = AMD Radeon Pro WX 9100 (RADV VEGA10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 0 | matrix cores: none
+ggml_vulkan: 3 = AMD Instinct MI60 / MI50 (RADV VEGA20) (radv) | uma: 0 | rebar: 1 | fp16: dot2 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: none
+load_backend: loaded Vulkan backend from libggml-vulkan.so
+load_backend: loaded CPU backend from libggml-cpu-haswell.so
+| model                          |       size |     params | backend    | ngl |  fa | dev          | ot                    |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | ------------ | --------------------- | --------------: | -------------------: |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     |  99 |   1 | Vulkan1/Vulkan2 | per_layer_token_embd=CPU |           pp512 |        601.48 ± 5.97 |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     |  99 |   1 | Vulkan1/Vulkan2 | per_layer_token_embd=CPU |           tg128 |         20.74 ± 0.12 |
+
+build: 1579b0254 (12977)
+
+== llama.cpp both-card VRAM samples, bytes ==
+22:14:10 0d=18608128 08=18608128 10=21131264
+22:14:20 0d=12961161216 08=11706482688 10=21192704
+22:14:30 0d=12542832640 08=11577143296 10=21192704

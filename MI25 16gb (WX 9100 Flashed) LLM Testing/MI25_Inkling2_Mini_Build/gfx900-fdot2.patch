@@ -1,0 +1,21 @@
+diff --git a/engine/src/inkling2/hip/ink_hip_common.hip.h b/engine/src/inkling2/hip/ink_hip_common.hip.h
+index af60476..8e56458 100644
+--- a/engine/src/inkling2/hip/ink_hip_common.hip.h
++++ b/engine/src/inkling2/hip/ink_hip_common.hip.h
+@@ -142,7 +142,16 @@ __device__ __forceinline__ uint32_t h2_mul(uint32_t a, uint32_t b) {
+ }
+ 
+ __device__ __forceinline__ float fdot2_f32(uint32_t a, uint32_t b, float c) {
++#if defined(__gfx900__) || defined(__gfx902__) || defined(__gfx904__) || defined(__gfx90c__)
++    // Vega 10 has no v_dot2_f32_f16 (dot10-insts). Same two half products, in software.
++    // Width-32 shuffles elsewhere still group threads 0-31 and 32-63, which is the
++    // wave64 layout of the RDNA wave32 kernels.
++    const hv2 ha = __builtin_bit_cast(hv2, a);
++    const hv2 hb = __builtin_bit_cast(hv2, b);
++    return c + (float)ha[0] * (float)hb[0] + (float)ha[1] * (float)hb[1];
++#else
+     return __builtin_amdgcn_fdot2(__builtin_bit_cast(hv2, a), __builtin_bit_cast(hv2, b), c, false);
++#endif
+ }
+ 
+ __device__ __forceinline__ int sdot4_i32(int a, int b, int c) {
