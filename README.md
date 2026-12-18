@@ -13,6 +13,7 @@ Instinct MI25 / WX 9100-flashed (gfx900) builds and benchmarks.
 ## MI50 16-32gb LLM Testing — GFX906
 MI50 / Radeon VII (gfx906) builds and benchmarks.
 - `RadeonVII_Ruby_Inkling2_Mini/` — Inkling 2 Mini GSQ-RCO IQ3_S on one Radeon VII (Ruby gfx906)
+- `RadeonVII-in-VRAM-QSA-prefill-anomaly.md` — draft issue: in-VRAM QSA prefill collapse at large ctx on gfx906 (Radeon VII); host-KV unaffected
 
 ---
 Consolidated from separate per-project repos on 2026-12-17; the originals are archived.
