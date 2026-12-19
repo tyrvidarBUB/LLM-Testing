@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Deep test: ruby-gfx906 v2.1.3, Qwen4-35B-A3B GSQ-RCO IQ3_XXS, 1x Radeon VII 16 GB.
+
+Metrics-delta method (same as the §5.12 harness): prefill/decode tok/s come from
+the engine's own cumulative /metrics counters around each request. Every stage
+prompt carries a unique leading number so the prompt-prefix cache cannot inflate
+a rate. Actual token counts are reported from the engine, never estimated.
+
+Phases:
+  sanity                 17*23 -> 391 + /health
+  ladder <label>         prefill+decode stages: short / ~2.6k / ~6.5k / ~26k / ~51k
+                         (stages above --max-prompt are skipped)
+  reuse                  same prompt twice -> prefix-cache reuse (server log)
+  sustain <minutes>      continuous load with junction/power sampling
+
+Results land as JSON + response text under --outdir.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import threading
+import time
+import urllib.request
+
+BASE = "http://127.0.0.1:<port>"
+ALIAS = "qwen4-35b-a3b-gsq-iq3-xxs"
+VII_PCI = "0000:08:00.0"
+DECODE_TOKENS = 128
+# repeated prose tokenizes at ~4.6-4.8 chars/token; build slightly over target
+CHARS_PER_TOKEN = 4.6
+
+BASE_PARA = ("The history of the Roman Empire began in the valley of the Tiber "
+             "and grew through monarchy, republic, and principate into the "
+             "largest state the western world had yet seen, its laws, roads, "
+             "and latin outlasting the empire that spread them. ")
+
+
+def vii_hwmon():
+    import glob
+    for card in sorted(glob.glob("/sys/class/drm/card*/device")):
+        try:
+            with open(os.path.join(card, "device")) as fh:
+                if fh.read().strip() == "0x66af":
+                    hm = glob.glob(os.path.join(card, "hwmon", "hwmon*"))
+                    return hm[0] if hm else None
+        except OSError:
+            continue
+    return None
+
+
+HW = vii_hwmon()
+
+
+def read_sys(path):
+    try:
+        with open(path) as fh:
+            return int(fh.read().strip())
+    except (OSError, ValueError):
+        return None
+
+
+def gpu_sample():
+    out = {}
+    if HW:
+        for t in sorted(os.listdir(HW)):
+            if t.endswith("_input"):
+                lab_p = os.path.join(HW, t[:-6] + "_label")
+                lab = "unknown"
+                try:
+                    with open(lab_p) as fh:
+                        lab = fh.read().strip()
+                except OSError:
+                    pass
+                v = read_sys(os.path.join(HW, t))
+                if v is not None:
+                    out[lab] = v  # milli-degrees C
+        # power1_* is in micro-watts; store milli-watts like the rest
+        p = read_sys(os.path.join(HW, "power1_average"))
+        if p is None:
+            p = read_sys(os.path.join(HW, "power1_input"))
+        out["power_mw"] = p / 1000 if p is not None else None
+    out["vram_used"] = read_sys(f"/sys/bus/pci/devices/{VII_PCI}/mem_info_vram_used")
+    return out
+
+
+class Sampler(threading.Thread):
+    def __init__(self, interval=5.0):
+        super().__init__(daemon=True)
+        self.interval = interval
+        self.samples = []
+        self.stop_evt = threading.Event()
+
+    def run(self):
+        while not self.stop_evt.is_set():
+            self.samples.append((time.time(), gpu_sample()))
+            self.stop_evt.wait(self.interval)
+
+    def summary(self):
+        junc = [s[1].get("junction", 0) for s in self.samples if s[1].get("junction")]
+        pw = [s[1].get("power_mw", 0) for s in self.samples if s[1].get("power_mw")]
+        return {
+            "samples": len(self.samples),
+            "junction_c_max": max(junc) / 1000 if junc else None,
+            "junction_c_last": junc[-1] / 1000 if junc else None,
+            "power_w_avg": sum(pw) / len(pw) / 1000 if pw else None,
+            "power_w_max": max(pw) / 1000 if pw else None,
+        }
+
+
+def metrics():
+    with urllib.request.urlopen(BASE + "/metrics", timeout=10) as r:
+        out = {}
+        for line in r.read().decode().splitlines():
+            if line.startswith("llamacpp:") and " " in line:
+                k, v = line.split(" ", 1)
+                try:
+                    out[k] = float(v)
+                except ValueError:
+                    pass
+        return out
+
+
+def chat(prompt, max_tokens, timeout=900):
+    body = json.dumps({
+        "model": ALIAS,
+        "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": max_tokens,
+        "temperature": 0,
+    }).encode()
+    req = urllib.request.Request(BASE + "/v1/chat/completions", data=body,
+                                 headers={"Content-Type": "application/json"})
+    t0 = time.time()
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        d = json.load(r)
+    return d, time.time() - t0
+
+
+def make_prompt(n, target_tokens):
+    chars = int(target_tokens * CHARS_PER_TOKEN)
+    reps = max(1, chars // len(BASE_PARA))
+    return f"{n} " + BASE_PARA * reps
+
+
+def stage(label, n, target_tokens, outdir, max_prompt, decode_tokens=DECODE_TOKENS):
+    if target_tokens > max_prompt:
+        print(f"  [{label}] skipped (target {target_tokens} > max-prompt {max_prompt})")
+        return None
+    prompt = make_prompt(n, target_tokens)
+    m0 = metrics()
+    d, wall = chat(prompt, decode_tokens)
+    m1 = metrics()
+    pp = m1["llamacpp:prompt_tokens_total"] - m0["llamacpp:prompt_tokens_total"]
+    pts = m1["llamacpp:prompt_seconds_total"] - m0["llamacpp:prompt_seconds_total"]
+    tg = m1["llamacpp:tokens_predicted_total"] - m0["llamacpp:tokens_predicted_total"]
+    tts = m1["llamacpp:tokens_predicted_seconds_total"] - m0["llamacpp:tokens_predicted_seconds_total"]
+    rec = {
+        "label": label,
+        "n": n,
+        "prompt_tokens": pp,
+        "prefill_tok_s": pp / pts if pts > 0 else None,
+        "decode_tokens": tg,
+        "decode_tok_s": tg / tts if tts > 0 else None,
+        "wall_s": wall,
+        "finish_reason": d["choices"][0].get("finish_reason"),
+    }
+    msg = d["choices"][0].get("message", {})
+    with open(os.path.join(outdir, f"resp-{label}.json"), "w") as fh:
+        json.dump({"metrics_delta": rec, "message": msg}, fh, indent=1)
+    pf = f"{rec['prefill_tok_s']:.1f}" if rec["prefill_tok_s"] else "n/a"
+    dc = f"{rec['decode_tok_s']:.1f}" if rec["decode_tok_s"] else "n/a"
+    print(f"  [{label}] prompt {pp:.0f} tok -> prefill {pf} tok/s | "
+          f"gen {tg:.0f} tok -> decode {dc} tok/s | wall {wall:.1f} s")
+    return rec
+
+
+def phase_sanity(outdir):
+    with urllib.request.urlopen(BASE + "/health", timeout=10) as r:
+        health = json.load(r)
+    d, wall = chat("What is 17*23? Answer with just the number.", 16)
+    text = d["choices"][0]["message"].get("content", "")
+    ok = "391" in text
+    rec = {"health": health, "reply": text[:40], "pass": ok, "wall_s": wall}
+    with open(os.path.join(outdir, "sanity.json"), "w") as fh:
+        json.dump(rec, fh, indent=1)
+    print(f"  sanity: health={health.get('status')} reply={text[:20]!r} "
+          f"{'PASS' if ok else 'FAIL'} ({wall:.1f} s)")
+    return rec
+
+
+def phase_reuse(outdir, console_log):
+    prompt = make_prompt(990001, 2600)
+    m0 = metrics()
+    d1, w1 = chat(prompt, 32)
+    m1 = metrics()
+    d2, w2 = chat(prompt, 32)
+    m2 = metrics()
+    pp1 = m1["llamacpp:prompt_tokens_total"] - m0["llamacpp:prompt_tokens_total"]
+    pp2 = m2["llamacpp:prompt_tokens_total"] - m1["llamacpp:prompt_tokens_total"]
+    pts2 = m2["llamacpp:prompt_seconds_total"] - m1["llamacpp:prompt_seconds_total"]
+    reused = None
+    if console_log and os.path.exists(console_log):
+        with open(console_log, errors="replace") as fh:
+            lines = fh.read().splitlines()
+        for ln in reversed(lines):
+            m = re.search(r"prompt (\d+) \((\d+) reused\)", ln)
+            if m:
+                reused = int(m.group(2))
+                break
+    rec = {"first_prompt_tok": pp1, "first_wall_s": w1,
+           "second_prompt_tok": pp2, "second_wall_s": w2,
+           "second_prompt_seconds_total_delta": pts2, "log_reused": reused}
+    with open(os.path.join(outdir, "reuse.json"), "w") as fh:
+        json.dump(rec, fh, indent=1)
+    print(f"  reuse: 1st {pp1:.0f} tok in {w1:.1f} s | 2nd {pp2:.0f} tok in {w2:.1f} s "
+          f"(read {pts2:.2f} s) | log reused: {reused}")
+    return rec
+
+
+def phase_sustain(minutes, outdir):
+    deadline = time.time() + minutes * 60
+    samp = Sampler(5.0)
+    samp.start()
+    it = 0
+    iters = []
+    while time.time() < deadline:
+        it += 1
+        prompt = make_prompt(700000 + it, 2600)
+        m0 = metrics()
+        d, wall = chat(prompt, 192, timeout=600)
+        m1 = metrics()
+        pp = m1["llamacpp:prompt_tokens_total"] - m0["llamacpp:prompt_tokens_total"]
+        pts = m1["llamacpp:prompt_seconds_total"] - m0["llamacpp:prompt_seconds_total"]
+        tg = m1["llamacpp:tokens_predicted_total"] - m0["llamacpp:tokens_predicted_total"]
+        tts = m1["llamacpp:tokens_predicted_seconds_total"] - m0["llamacpp:tokens_predicted_seconds_total"]
+        iters.append({"it": it, "prompt_tok": pp, "prefill_tok_s": pp / pts if pts else None,
+                      "decode_tok_s": tg / tts if tts else None, "wall_s": wall,
+                      "t": time.time()})
+        print(f"  sustain it {it}: {pp:.0f} tok prefill, "
+              f"{(pp / pts if pts else 0):.0f}/{(tg / tts if tts else 0):.1f} tok/s, {wall:.1f} s")
+    samp.stop_evt.set()
+    samp.join(timeout=10)
+    s = samp.summary()
+    n = len(iters)
+    head = iters[:3]
+    tail = iters[-3:]
+    def avg(lst, k):
+        vals = [x[k] for x in lst if x[k] is not None]
+        return sum(vals) / len(vals) if vals else None
+    rec = {
+        "minutes": minutes, "iterations": n,
+        "prefill_first3_avg": avg(head, "prefill_tok_s"),
+        "prefill_last3_avg": avg(tail, "prefill_tok_s"),
+        "decode_first3_avg": avg(head, "decode_tok_s"),
+        "decode_last3_avg": avg(tail, "decode_tok_s"),
+        "gpu": s,
+        "trajectory": [{"t_s": round(t - samp.samples[0][0], 1),
+                        "junction_c": (g.get("junction", 0) or 0) / 1000,
+                        "power_w": (g.get("power_mw") or 0) / 1000}
+                       for t, g in samp.samples],
+    }
+    with open(os.path.join(outdir, "sustain.json"), "w") as fh:
+        json.dump(rec, fh, indent=1)
+    jmax = f"{s['junction_c_max']:.0f}" if s["junction_c_max"] is not None else "n/a"
+    pavg = f"{s['power_w_avg']:.0f}" if s["power_w_avg"] is not None else "n/a"
+    pmax = f"{s['power_w_max']:.0f}" if s["power_w_max"] is not None else "n/a"
+    print(f"  sustain: {n} iters | prefill {rec['prefill_first3_avg']:.0f} -> "
+          f"{rec['prefill_last3_avg']:.0f} tok/s | decode {rec['decode_first3_avg']:.1f} -> "
+          f"{rec['decode_last3_avg']:.1f} tok/s | junction max {jmax} C | "
+          f"power avg {pavg} W max {pmax} W")
+    return rec
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("phase")
+    ap.add_argument("args", nargs="*")
+    ap.add_argument("--outdir", required=True)
+    ap.add_argument("--max-prompt", type=int, default=260000)
+    ap.add_argument("--console-log", default="~/ai/ruby-vii-qwen4-iq3xxs-console.log")
+    a = ap.parse_args()
+    os.makedirs(a.outdir, exist_ok=True)
+    t_start = time.time()
+
+    if a.phase == "sanity":
+        phase_sanity(a.outdir)
+    elif a.phase == "ladder":
+        label = a.args[0] if a.args else "run"
+        results = []
+        for lab, n, tgt in [("short", 100001, 33), ("2k6", 100002, 2600),
+                            ("6k5", 100003, 6500), ("26k", 100004, 26000),
+                            ("51k", 100005, 51500)]:
+            r = stage(lab, n, tgt, a.outdir, a.max_prompt)
+            if r:
+                results.append(r)
+        with open(os.path.join(a.outdir, f"ladder-{label}.json"), "w") as fh:
+            json.dump(results, fh, indent=1)
+    elif a.phase == "reuse":
+        phase_reuse(a.outdir, a.console_log)
+    elif a.phase == "sustain":
+        phase_sustain(float(a.args[0]) if a.args else 5.0, a.outdir)
+    else:
+        ap.error(f"unknown phase {a.phase}")
+    print(f"phase {a.phase} done in {time.time() - t_start:.0f} s")
+
+
+if __name__ == "__main__":
+    main()

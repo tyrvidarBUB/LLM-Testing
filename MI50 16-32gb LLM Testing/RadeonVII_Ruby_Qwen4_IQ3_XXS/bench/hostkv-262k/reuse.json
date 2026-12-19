@@ -1,0 +1,8 @@
+{
+ "first_prompt_tok": 2529.0,
+ "first_wall_s": 4.015747547149658,
+ "second_prompt_tok": 1.0,
+ "second_wall_s": 0.3678169250488281,
+ "second_prompt_seconds_total_delta": 0.012417900000002646,
+ "log_reused": 2528
+}

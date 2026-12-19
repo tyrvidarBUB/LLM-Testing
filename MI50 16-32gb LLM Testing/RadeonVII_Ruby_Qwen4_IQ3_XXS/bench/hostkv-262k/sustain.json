@@ -1,0 +1,15 @@
+{
+ "minutes": 5.0,
+ "iterations": 52,
+ "prefill_first3_avg": 692.7583309647339,
+ "prefill_last3_avg": 693.3656882129575,
+ "decode_first3_avg": 87.97679140029452,
+ "decode_last3_avg": 88.68782970275599,
+ "gpu": {
+  "samples": 61,
+  "junction_c_max": 104.0,
+  "junction_c_last": 102.0,
+  "power_w_avg": null,
+  "power_w_max": null
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "metrics_delta": {
+  "label": "6k5",
+  "n": 100003,
+  "prompt_tokens": 6279.0,
+  "prefill_tok_s": 858.391216350057,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 89.49684105447308,
+  "wall_s": 8.753677129745483,
+  "finish_reason": "length"
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The user has pasted the same sentence ~100 times, prefixed with \"100003\". This looks like a test of some kind \u2014 perhaps a token-count / repetition test, or a prompt-injection-ish stress test. There's no actual question. The best response: note the repetition, and offer something useful \u2014 e.g., summarize the content, or ask what they want.\n\nI should be helpful: acknowledge the repeated text, point out it's the same sentence repeated, and offer to help \u2014 maybe give a substantive answer about Roman history since that's the topic. Keep it concise but useful.\n\n"
+ }
+}

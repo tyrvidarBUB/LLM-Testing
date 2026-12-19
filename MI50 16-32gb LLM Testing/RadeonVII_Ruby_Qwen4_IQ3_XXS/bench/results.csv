@@ -1,0 +1,9 @@
+date,commit,model,metric,value,llama_cpp_value,ctx,power_w,notes
+2026-12-18,9271139,Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS,prefill,693,,262144,250,"Host-KV mtp0 sustained avg over 52 iters (2.5k-tok prompts); flat 693->693. Ladder: 697.5/713.9/716.0/710.4 at 2.5k/6.3k/25k/49.6k prompt tok. G9_KV_HOST=1 --kv q8_0 --mtp 0. Junction max 95 C (104 C right after ladder), power 137 W avg 171 W max vs 250 W cap. No throttle."
+2026-12-18,9271139,Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS,decode,88.8,,262144,250,"Host-KV mtp0 sustained avg (52 iters); ladder depth curve 96.0 short -> 85.3 @ 49.6k prompt. Prefix cache: 2528/2529 reused on repeat. Greedy output byte-identical to in-VRAM @ 32k on all four stages."
+2026-12-18,9271139,Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS,prefill,694.8,,32768,250,"In-VRAM mtp0, 2.5k prompt; 716.5 @ 6.3k, 722.3 @ 25k. Ties host-KV; host-KV strictly dominates (8x ctx, same speed, no 40k-48k collapse band)."
+2026-12-18,9271139,Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS,decode,89.7,,32768,250,"In-VRAM mtp0, 2.5k prompt; 89.5 @ 6.3k, 88.5 @ 25k."
+2026-12-18,9271139,Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS,prefill,837.3,,7168,250,"In-VRAM mtp0 small alloc, 2.5k prompt; 858.4 @ 6.3k. Fastest prefill measured; matches the earlier alloc-ctx sweep (842 @ 4096 / 841 @ 8192 / 792 @ 16384 / 704 @ 32768)."
+2026-12-18,9271139,Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS,prefill,168.6,,7168,250,"MTP1 with auto chunk — COLLAPSE. Constructor shrink-to-fit loop trips on the MTP head's +0.48 GB; 169.2 @ 6.3k; natural-prompt A/B 164.7 rules out the test prompt; server log confirms real GPU time."
+2026-12-18,9271139,Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS,prefill,810.9,,7168,250,"MTP1 + G9_PCHUNK=1024 (fix): 829.9 @ 6.3k. Chunk set exactly, shrink loop skipped; VRAM 16.5/17.2 GB fits."
+2026-12-18,9271139,Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS,decode,120.2,,7168,250,"MTP1 + G9_PCHUNK=1024: 116.7 @ 6.3k, 126.6 short; +30% over mtp0; 0.76-0.94 drafts accepted/cycle. MTP1 does not fit with host-KV on 16 GB."

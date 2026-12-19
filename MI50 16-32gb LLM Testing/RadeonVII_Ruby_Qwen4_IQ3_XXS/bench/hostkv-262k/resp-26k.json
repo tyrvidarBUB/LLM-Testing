@@ -1,0 +1,17 @@
+{
+ "metrics_delta": {
+  "label": "26k",
+  "n": 100004,
+  "prompt_tokens": 25029.0,
+  "prefill_tok_s": 715.9622970289688,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 87.11727489062237,
+  "wall_s": 36.45764207839966,
+  "finish_reason": "length"
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The user has pasted a repeated sentence many times, prefixed with \"100004\". There's no clear question. I should respond helpfully \u2014 perhaps note the repetition and offer to discuss Roman history. Let me give a useful response: acknowledge the repetition, and provide substantive content about Roman history (monarchy, republic, principate), and ask what they need.\n\nI should be concise but helpful. Maybe provide a structured overview of Roman history since that's the topic. And ask what they'd like.\n\nLet me write a good answer: note the text repeated ~hundreds of times, likely a paste error"
+ }
+}

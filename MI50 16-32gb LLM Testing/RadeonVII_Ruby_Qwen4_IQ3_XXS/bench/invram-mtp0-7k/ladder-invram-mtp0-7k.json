@@ -1,0 +1,32 @@
+[
+ {
+  "label": "short",
+  "n": 100001,
+  "prompt_tokens": 79.0,
+  "prefill_tok_s": 408.8299379808606,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 97.077502271405,
+  "wall_s": 1.514427900314331,
+  "finish_reason": "length"
+ },
+ {
+  "label": "2k6",
+  "n": 100002,
+  "prompt_tokens": 2529.0,
+  "prefill_tok_s": 837.2602929533508,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 89.72640613026957,
+  "wall_s": 4.452166318893433,
+  "finish_reason": "length"
+ },
+ {
+  "label": "6k5",
+  "n": 100003,
+  "prompt_tokens": 6279.0,
+  "prefill_tok_s": 858.391216350057,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 89.49684105447308,
+  "wall_s": 8.753677129745483,
+  "finish_reason": "length"
+ }
+]

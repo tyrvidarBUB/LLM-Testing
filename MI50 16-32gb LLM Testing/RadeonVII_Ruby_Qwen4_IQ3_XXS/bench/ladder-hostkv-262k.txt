@@ -1,0 +1,6 @@
+  [short] prompt 79 tok -> prefill 406.8 tok/s | gen 128 tok -> decode 96.0 tok/s | wall 1.5 s
+  [2k6] prompt 2529 tok -> prefill 697.5 tok/s | gen 128 tok -> decode 90.4 tok/s | wall 5.0 s
+  [6k5] prompt 6279 tok -> prefill 713.9 tok/s | gen 128 tok -> decode 87.8 tok/s | wall 10.3 s
+  [26k] prompt 25029 tok -> prefill 716.0 tok/s | gen 128 tok -> decode 87.1 tok/s | wall 36.5 s
+  [51k] prompt 49579 tok -> prefill 710.4 tok/s | gen 128 tok -> decode 85.3 tok/s | wall 71.4 s
+phase ladder done in 125 s

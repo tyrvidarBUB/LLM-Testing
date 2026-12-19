@@ -1,0 +1,17 @@
+{
+ "metrics_delta": {
+  "label": "51k",
+  "n": 100005,
+  "prompt_tokens": 49579.0,
+  "prefill_tok_s": 710.4322996506213,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 85.27224963742071,
+  "wall_s": 71.3859760761261,
+  "finish_reason": "length"
+ },
+ "message": {
+  "role": "assistant",
+  "content": "It looks like the same sentence got pasted several hundred times \u2014 I'm not sure whether that was accidental or whether you're testing something",
+  "reasoning_content": "The user has pasted the same sentence hundreds of times. There's no actual question. I should respond helpfully \u2014 point out the repetition and offer something useful. Maybe they want me to notice it's a repeated sentence, or perhaps it's a test. I should ask what they'd like, and perhaps offer a brief substantive answer about Roman history.\n\nI'll be concise, note the repetition, and offer to help \u2014 maybe give a short summary of Roman history as a gesture of usefulness."
+ }
+}

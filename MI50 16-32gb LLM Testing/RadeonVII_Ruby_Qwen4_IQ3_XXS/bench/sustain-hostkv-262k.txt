@@ -1,0 +1,61 @@
+  sustain it 1: 2529 tok prefill, 692/87.8 tok/s, 5.8 s
+  sustain it 2: 2529 tok prefill, 693/87.9 tok/s, 5.8 s
+  sustain it 3: 2529 tok prefill, 693/88.2 tok/s, 5.8 s
+  sustain it 4: 2529 tok prefill, 693/88.5 tok/s, 5.8 s
+  sustain it 5: 2529 tok prefill, 693/87.9 tok/s, 5.8 s
+  sustain it 6: 2529 tok prefill, 692/88.1 tok/s, 5.8 s
+  sustain it 7: 2529 tok prefill, 693/88.0 tok/s, 5.8 s
+  sustain it 8: 2529 tok prefill, 694/88.6 tok/s, 5.8 s
+  sustain it 9: 2529 tok prefill, 693/88.4 tok/s, 5.8 s
+  sustain it 10: 2529 tok prefill, 693/88.3 tok/s, 5.8 s
+  sustain it 11: 2529 tok prefill, 694/88.6 tok/s, 5.8 s
+  sustain it 12: 2529 tok prefill, 692/88.4 tok/s, 5.8 s
+  sustain it 13: 2529 tok prefill, 694/88.3 tok/s, 5.8 s
+  sustain it 14: 2529 tok prefill, 693/88.3 tok/s, 5.8 s
+  sustain it 15: 2529 tok prefill, 693/88.2 tok/s, 5.8 s
+  sustain it 16: 2529 tok prefill, 693/88.6 tok/s, 5.8 s
+  sustain it 17: 2529 tok prefill, 693/88.1 tok/s, 5.8 s
+  sustain it 18: 2529 tok prefill, 694/88.0 tok/s, 5.8 s
+  sustain it 19: 2529 tok prefill, 693/88.2 tok/s, 5.8 s
+  sustain it 20: 2529 tok prefill, 693/88.0 tok/s, 5.8 s
+  sustain it 21: 2529 tok prefill, 693/87.7 tok/s, 5.8 s
+  sustain it 22: 2529 tok prefill, 693/88.2 tok/s, 5.8 s
+  sustain it 23: 2529 tok prefill, 693/88.2 tok/s, 5.8 s
+  sustain it 24: 2529 tok prefill, 693/88.6 tok/s, 5.8 s
+  sustain it 25: 2529 tok prefill, 693/88.4 tok/s, 5.8 s
+  sustain it 26: 2529 tok prefill, 693/88.5 tok/s, 5.8 s
+  sustain it 27: 2529 tok prefill, 693/88.5 tok/s, 5.8 s
+  sustain it 28: 2529 tok prefill, 693/88.7 tok/s, 5.8 s
+  sustain it 29: 2529 tok prefill, 693/88.2 tok/s, 5.8 s
+  sustain it 30: 2529 tok prefill, 693/88.2 tok/s, 5.8 s
+  sustain it 31: 2529 tok prefill, 693/88.5 tok/s, 5.8 s
+  sustain it 32: 2529 tok prefill, 693/88.4 tok/s, 5.8 s
+  sustain it 33: 2529 tok prefill, 692/88.2 tok/s, 5.8 s
+  sustain it 34: 2529 tok prefill, 693/88.2 tok/s, 5.8 s
+  sustain it 35: 2529 tok prefill, 693/88.2 tok/s, 5.8 s
+  sustain it 36: 2529 tok prefill, 694/87.9 tok/s, 5.8 s
+  sustain it 37: 2529 tok prefill, 693/88.7 tok/s, 5.8 s
+  sustain it 38: 2529 tok prefill, 694/88.4 tok/s, 5.8 s
+  sustain it 39: 2529 tok prefill, 693/88.5 tok/s, 5.8 s
+  sustain it 40: 2529 tok prefill, 693/88.3 tok/s, 5.8 s
+  sustain it 41: 2529 tok prefill, 693/88.5 tok/s, 5.8 s
+  sustain it 42: 2529 tok prefill, 693/88.8 tok/s, 5.8 s
+  sustain it 43: 2529 tok prefill, 693/88.4 tok/s, 5.8 s
+  sustain it 44: 2529 tok prefill, 694/88.7 tok/s, 5.8 s
+  sustain it 45: 2529 tok prefill, 693/88.7 tok/s, 5.8 s
+  sustain it 46: 2529 tok prefill, 693/88.1 tok/s, 5.8 s
+  sustain it 47: 2529 tok prefill, 693/88.6 tok/s, 5.8 s
+  sustain it 48: 2529 tok prefill, 693/88.3 tok/s, 5.8 s
+  sustain it 49: 2529 tok prefill, 693/88.1 tok/s, 5.8 s
+  sustain it 50: 2529 tok prefill, 693/88.3 tok/s, 5.8 s
+  sustain it 51: 2529 tok prefill, 693/88.8 tok/s, 5.8 s
+  sustain it 52: 2529 tok prefill, 694/88.9 tok/s, 5.8 s
+Traceback (most recent call last):
+  File "~/ai/bench-runs/ruby-vii-qwen4-iq3xxs-hostkv-2026-12-18/deep.py", line 298, in <module>
+    main()
+  File "~/ai/bench-runs/ruby-vii-qwen4-iq3xxs-hostkv-2026-12-18/deep.py", line 291, in main
+    phase_sustain(float(a.args[0]) if a.args else 5.0, a.outdir)
+  File "~/ai/bench-runs/ruby-vii-qwen4-iq3xxs-hostkv-2026-12-18/deep.py", line 260, in phase_sustain
+    f"power avg {s['power_w_avg']:.0f} W max {s['power_w_max']:.0f} W")
+                ^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__

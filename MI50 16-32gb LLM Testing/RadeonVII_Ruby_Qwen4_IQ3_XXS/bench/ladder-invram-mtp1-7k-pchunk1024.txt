@@ -1,0 +1,6 @@
+  [short] prompt 79 tok -> prefill 398.7 tok/s | gen 128 tok -> decode 126.6 tok/s | wall 1.2 s
+  [2k6] prompt 2529 tok -> prefill 810.9 tok/s | gen 128 tok -> decode 120.2 tok/s | wall 4.2 s
+  [6k5] prompt 6279 tok -> prefill 829.9 tok/s | gen 128 tok -> decode 116.7 tok/s | wall 8.7 s
+  [26k] skipped (target 26000 > max-prompt 6800)
+  [51k] skipped (target 51500 > max-prompt 6800)
+phase ladder done in 14 s
