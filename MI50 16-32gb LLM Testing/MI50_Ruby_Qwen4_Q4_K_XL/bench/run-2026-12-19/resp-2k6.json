@@ -1,0 +1,26 @@
+{
+ "metrics_delta": {
+  "label": "2k6",
+  "n": 100002,
+  "prompt_tokens": 2529.0,
+  "prefill_tok_s": 1296.8117506220249,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 157.57804514340526,
+  "wall_s": 2.767582893371582,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 2529,
+   "cache_n": 0,
+   "prompt_ms": 1950.167441,
+   "predicted_n": 128,
+   "predicted_ms": 812.295886,
+   "predicted_per_second": 157.57804785927476,
+   "draft_accepted_per_cycle": 0.9692307692307692
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The user has pasted the same sentence ~50 times, prefixed with \"100002\". This looks like a test of some kind \u2014 possibly a prompt-injection / repetition test, or a test of how I handle degenerate input. There's no actual question. The best response: note the repetition, and offer something useful \u2014 e.g., answer about the Roman Empire, or ask what they want.\n\nI should be concise and helpful. Maybe point out that the text repeats the same sentence many times, and offer to help: summarize Roman history, or ask what they intended. Perhaps also gently correct: \""
+ }
+}

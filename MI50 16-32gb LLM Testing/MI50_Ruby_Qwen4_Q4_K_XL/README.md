@@ -1,0 +1,77 @@
+# Qwen4-35B-A3B UD-Q4_K_XL on one Instinct MI50 32 GB — benchmark
+
+Ruby gfx906 v2.1.3 evaluation of Qwen4-35B-A3B Unsloth UD-Q4_K_XL on the 32 GB MI50:
+prefill/decode ladder to 49.6k prompt tokens, prefix cache, 5-min sustained load,
+thermals, and MTP depth-4 draft acceptance. Full write-up in `bench/REPORT.md`.
+
+| | |
+|---|---|
+| Card | AMD Instinct MI50 32 GB, PCI `0000:10:00.0`, 34342961152 bytes VRAM, gfx906 |
+| Power cap | 225 W, read and printed, never changed (sustained load: 156 W avg / 221 W max) |
+| CPU | Xeon E5-2697 v4 |
+| Ruby | v2.1.3, commit `9271139` (`build-v213/`, gfx906-only bundle) |
+| ROCm | TheRock core-10.0 (`rocm-gfx906/`) |
+| Model | `Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf` (24719106144 B) + `-00002-of-00002.gguf` (11520258240 B) = 33.75 GiB, Unsloth dynamic |
+| MTP draft | `mtp-Qwen4-35B-A3B-1207-Q8_0.gguf`, 915170816 B, recorded depth 4 (`--mtp auto`) |
+| Server | `g9-server --ctx 262144 --kv q8_0 --mtp auto --mmproj mmproj-BF16.gguf`, one slot, no API key, 127.0.0.1:<port> |
+| VRAM at idle | 28.6/32.0 GiB used, stable across the run — the 33.75 GiB GGUF does not fully fit; the engine keeps part of the tensors host-resident |
+| Date | 2026-12-19 |
+
+The card was live-serving when this ran (the run was conducted by the serving
+model's own agent session; the engine was not restarted). No cool-down — junction
+at start 67 °C. Thinking on at the template default; harness forces greedy
+(temperature 0). The mtp0 comparison arm is not measured (it would need an engine
+restart). See `bench/REPORT.md` §0 for the full provenance notes.
+
+## Protocol
+
+Harness `bench/deep.py` (adapted from the Radeon VII IQ3_XXS report): non-streaming
+greedy completions; prefill/decode tok/s read from the engine's own cumulative
+`/metrics` counters around each request; every stage prompt carries a unique leading
+number so the prompt-prefix cache cannot inflate a rate; actual token counts come
+from the engine, never estimated. Junction/power sampled from sysfs hwmon during
+the sustained run.
+
+## Results
+
+| prompt (actual tok) | prefill tok/s | decode tok/s | accepted drafts/cycle |
+|---|--:|--:|--:|
+| 79 | 650.4 | 172.7 | 1.02 |
+| 2,529 | 1,296.8 | 157.6 | 0.97 |
+| 6,279 | 1,356.2 | 170.9 | 1.15 |
+| 25,029 | 1,373.6 | 175.4 | 1.29 |
+| 49,579 | 1,367.6 | 165.8 | 1.17 |
+
+- Prefill flat **1,297–1,374 tok/s from 2.5k to 49.6k**; the 79-token rung is
+  fixed-overhead dominated. The 49.6k prompt prefills in 36.3 s.
+- Decode **~160–177 tok/s** with thinking on (128-token ladder stages are noisy;
+  the 97-iteration sustain mean is ≈167). MTP depth-4 accepts ~1.0–1.3
+  drafts/cycle on these prompts.
+- **Prefix cache:** the same 2,529-token prompt sent twice → `2528 reused`, read
+  0.01 s, wall 0.2 s vs 2.1 s.
+- **5-min sustained load:** 97 iterations, prefill 1,298 → 1,298, decode
+  166.3 → 169.7 tok/s — dead flat. Junction max 88 °C. Power 156 W avg / 221 W max.
+- **Sanity:** `17*23 → 391`, `finish_reason: stop`, 0.16 s.
+
+## Comparison
+
+Same harness, same engine build as the 2026-12-18 Radeon VII IQ3_XXS report:
+prefill ~1.9× (1,297–1,374 vs 697–716), decode ~1.85× (157.6–175.4 vs 85.3–96.0),
+same flat-sustain shape, cooler (88 vs 95 °C junction max). Different quant and
+card — the ratio mixes both. Against the 2026-12-14 two-card MI25 run of the same
+UD-Q4_K_XL (different harness): one MI50 leads on decode (157–175 vs 124–126 mtp1)
+and prefill at 2.5k+ (1,297+ vs ~856 @ pp512).
+
+## Engine verdict
+
+ruby-gfx906 v2.1.3 on a 32 GB MI50 with UD-Q4_K_XL + MTP depth-4 is the strongest
+Qwen4-35B-A3B setup on this box: flat ~1,300 tok/s prefill to 49.6k, ~167 tok/s
+decode with thinking on, working prefix cache, dead-flat sustain, thermally
+comfortable (≤88 °C, 156 W of 225 W). Not measured: the mtp0 baseline and prompts
+beyond 49.6k (the 262,144 ceiling is configured, untested end-to-end here).
+
+## Artifacts
+
+`bench/` holds everything: `REPORT.md` (full write-up), `deep.py` (harness), and
+`run-2026-12-19/` (sanity, ladder + per-stage response JSON with timings, reuse,
+sustain with per-sample thermal trajectory).

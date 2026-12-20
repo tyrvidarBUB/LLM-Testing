@@ -1,0 +1,26 @@
+{
+ "metrics_delta": {
+  "label": "26k",
+  "n": 100004,
+  "prompt_tokens": 25029.0,
+  "prefill_tok_s": 1373.6281753667586,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 175.41770312719294,
+  "wall_s": 19.013676643371582,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 25029,
+   "cache_n": 0,
+   "prompt_ms": 18221.088097,
+   "predicted_n": 128,
+   "predicted_ms": 729.6868979999999,
+   "predicted_per_second": 175.41770360799325,
+   "draft_accepted_per_cycle": 1.2857142857142858
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The user has pasted the same sentence hundreds of times, prefixed with \"100004\". This looks like a test of some kind \u2014 possibly a prompt-injection / repetition test, or a data-processing artifact. There's no actual question. The best response is to note the repetition and ask what they'd like, perhaps offering a brief comment on the content.\n\nI should be helpful and concise. Maybe point out the sentence is repeated many times, and offer to help \u2014 e.g., summarize, expand, or answer a question about Roman history. Also could note a small factual nuance: \"principate\" is"
+ }
+}

@@ -1,0 +1,97 @@
+[
+ {
+  "label": "short",
+  "n": 100001,
+  "prompt_tokens": 79.0,
+  "prefill_tok_s": 650.4027557318105,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 172.71669873619436,
+  "wall_s": 0.8655328750610352,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 79,
+   "cache_n": 0,
+   "prompt_ms": 121.463161,
+   "predicted_n": 128,
+   "predicted_ms": 741.097965,
+   "predicted_per_second": 172.71670689312984,
+   "draft_accepted_per_cycle": 1.0158730158730158
+  }
+ },
+ {
+  "label": "2k6",
+  "n": 100002,
+  "prompt_tokens": 2529.0,
+  "prefill_tok_s": 1296.8117506220249,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 157.57804514340526,
+  "wall_s": 2.767582893371582,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 2529,
+   "cache_n": 0,
+   "prompt_ms": 1950.167441,
+   "predicted_n": 128,
+   "predicted_ms": 812.295886,
+   "predicted_per_second": 157.57804785927476,
+   "draft_accepted_per_cycle": 0.9692307692307692
+  }
+ },
+ {
+  "label": "6k5",
+  "n": 100003,
+  "prompt_tokens": 6279.0,
+  "prefill_tok_s": 1356.1916824347356,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 170.8735375628051,
+  "wall_s": 5.396512985229492,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 6279,
+   "cache_n": 0,
+   "prompt_ms": 4629.876446,
+   "predicted_n": 128,
+   "predicted_ms": 749.092018,
+   "predicted_per_second": 170.87353345687364,
+   "draft_accepted_per_cycle": 1.152542372881356
+  }
+ },
+ {
+  "label": "26k",
+  "n": 100004,
+  "prompt_tokens": 25029.0,
+  "prefill_tok_s": 1373.6281753667586,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 175.41770312719294,
+  "wall_s": 19.013676643371582,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 25029,
+   "cache_n": 0,
+   "prompt_ms": 18221.088097,
+   "predicted_n": 128,
+   "predicted_ms": 729.6868979999999,
+   "predicted_per_second": 175.41770360799325,
+   "draft_accepted_per_cycle": 1.2857142857142858
+  }
+ },
+ {
+  "label": "51k",
+  "n": 100005,
+  "prompt_tokens": 49579.0,
+  "prefill_tok_s": 1367.5922148129862,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 165.76613351270612,
+  "wall_s": 37.09109044075012,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 49579,
+   "cache_n": 0,
+   "prompt_ms": 36252.765627,
+   "predicted_n": 128,
+   "predicted_ms": 772.172179,
+   "predicted_per_second": 165.76613802088303,
+   "draft_accepted_per_cycle": 1.1694915254237288
+  }
+ }
+]

@@ -1,0 +1,26 @@
+{
+ "metrics_delta": {
+  "label": "51k",
+  "n": 100005,
+  "prompt_tokens": 49579.0,
+  "prefill_tok_s": 1367.5922148129862,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 165.76613351270612,
+  "wall_s": 37.09109044075012,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 49579,
+   "cache_n": 0,
+   "prompt_ms": 36252.765627,
+   "predicted_n": 128,
+   "predicted_ms": 772.172179,
+   "predicted_per_second": 165.76613802088303,
+   "draft_accepted_per_cycle": 1.1694915254237288
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "It looks like the same sentence got pasted in many times over \u2014 I'm seeing it repeated hundreds of times, so I can't tell if there",
+  "reasoning_content": "The user has pasted the same sentence hundreds of times. There's no question. I should respond helpfully \u2014 point out the repetition and ask what they'd like, perhaps offer a brief note about the content. Keep it short.\n\nMaybe also note a small factual nuance: \"principate\" \u2014 the empire's history began in the valley of the Tiber (Rome founded on Tiber). Fine.\n\nI'll respond concisely, ask what they need."
+ }
+}
