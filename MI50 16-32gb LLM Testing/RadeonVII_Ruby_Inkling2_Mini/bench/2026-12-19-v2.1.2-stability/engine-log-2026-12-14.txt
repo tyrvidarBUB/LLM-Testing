@@ -1,0 +1,31 @@
+Inkling 2 Mini IQ3_S on Ruby, Radeon VII only (HIP 1, 0000:08:00.0):  http://127.0.0.1:<port>/
+The MI50 is not in this process. Context 32768 or less, f16 KV, no MTP, text only.
+Ctrl-C stops the page and the engine.
+fit: weights 10.5 GB + buffers 4.1 GB + KV 32 KiB a token x 32768 tokens: 15.8 of 17.1 GB free (most that fits: --ctx 74752)
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 16368 MiB):
+  Device 0: AMD Radeon VII, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 16368 MiB
+load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+weights: 169 matrices + 534 arrays, 10.55 GB on the device, 9.5 s
+g9-server: warm-up 5.47 s (--no-warmup skips)
+g9-server: VRAM 15.3 of 17.2 GB in use
+g9-server: inkling-2-mini-iq3s on http://127.0.0.1:<port> (ctx 32768 a slot, 1 slots, mtp 0)
+g9-server: prompt 16 (0 reused) 0.20 s, 64 generated (length), 80.2 tok/s
+g9-server: prompt 22 (0 reused) 0.22 s, 2723 generated (stop), 74.1 tok/s
+Inkling 2 Mini IQ3_S on Ruby, Radeon VII only (HIP 1, 0000:08:00.0):  http://127.0.0.1:<port>/
+The MI50 is not in this process. Context 32768 or less, f16 KV, no MTP, text only.
+Ctrl-C stops the page and the engine.
+HIP error no ROCm-capable device is detected at ~/ai/ruby-gfx906/src/core/device.hip:7: hipMemGetInfo(&f, &t)
+~/ai/run-ruby-inkling-iq3s.sh: line 147:  7146 Aborted                 (core dumped) "$BIN" "$MODEL" --host 127.0.0.1 --port <port> --alias inkling-2-mini-iq3s
+Inkling 2 Mini IQ3_S on Ruby, Radeon VII only (HIP 1, 0000:08:00.0):  http://127.0.0.1:<port>/
+The MI50 is not in this process. Context 32768 or less, f16 KV, no MTP, text only.
+Ctrl-C stops the page and the engine.
+fit: weights 10.5 GB + buffers 4.1 GB + KV 32 KiB a token x 32768 tokens: 15.8 of 17.1 GB free (most that fits: --ctx 74752)
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 16368 MiB):
+  Device 0: AMD Radeon VII, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 16368 MiB
+load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+weights: 169 matrices + 534 arrays, 10.55 GB on the device, 3.7 s
+g9-server: warm-up 5.37 s (--no-warmup skips)
+g9-server: VRAM 15.3 of 17.2 GB in use
+g9-server: inkling-2-mini-iq3s on http://127.0.0.1:<port> (ctx 32768 a slot, 1 slots, mtp 0)
+g9-server: prompt 3473 (0 reused) 13.47 s, 29287 generated (length), 68.8 tok/s
+g9-server: prompt 21 (0 reused) 0.22 s, 4542 generated (stop), 73.3 tok/s

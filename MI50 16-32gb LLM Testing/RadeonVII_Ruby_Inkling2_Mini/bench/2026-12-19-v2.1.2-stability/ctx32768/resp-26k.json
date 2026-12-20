@@ -1,0 +1,25 @@
+{
+ "metrics_delta": {
+  "label": "26k",
+  "n": 100004,
+  "prompt_tokens": 26518.0,
+  "prefill_tok_s": 246.74484184295346,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 68.75983623222699,
+  "wall_s": 109.50909996032715,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 26518,
+   "cache_n": 0,
+   "prompt_ms": 107471.344899,
+   "predicted_n": 128,
+   "predicted_ms": 1861.551845,
+   "predicted_per_second": 68.75983623222699
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The user pasted a huge repeated sentence with \"100004\" at the start. It looks like a prompt-injection-ish or spam/repetition test. There's no actual question. Need respond helpfully. We should not just repeat the sentence endlessly. We can summarize the content and note repetition. Need maybe mention that the text is repeated many times and appears to be a single sentence about Roman Empire. Could offer a concise summary: Roman Empire began in Tiber valley, evolved monarchy -> republic -> principate, became largest western state, legacy laws/roads/Latin outlasted empire"
+ }
+}

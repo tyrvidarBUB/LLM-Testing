@@ -1,0 +1,18 @@
+{
+ "max_tokens": 4096,
+ "prompt_tokens": 1.0,
+ "decode_tokens": 4096.0,
+ "decode_tok_s_avg": 73.61102097535044,
+ "wall_s": 55.66588497161865,
+ "finish_reason": "length",
+ "content_chars": 3455,
+ "content_head": "# The Roman Empire: From Founding to Fall\n\n## Introduction\n\nThe Roman Empire was not a single, uniform state but a long ",
+ "note": "/metrics blocks behind the in-flight completion on this single-slot server, so per-interval decode rates are not measurable; stability is the 4096-token average vs the 128-token ladder rate, plus during-generation GPU telemetry.",
+ "gpu_samples": 19,
+ "junction_c_max": 76.0,
+ "power_w_avg": 125.78947368421052,
+ "sclk_mhz_min": 701.0,
+ "sclk_mhz_max": 1783.0,
+ "mclk_mhz_min": 350.0,
+ "mclk_mhz_max": 1000.0
+}

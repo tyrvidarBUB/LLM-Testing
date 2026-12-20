@@ -50,6 +50,32 @@ Raw script output: [bench/2026-12-14-radeon-vii-iq3s.txt](bench/2026-12-14-radeo
 
 KLD was not run. That gate is `models/kld.sh`, a separate test.
 
+## 2026-12-19 update — v2.1.2 stability & decline check
+
+Re-ran the model on **v2.1.2** (`f286a32`, the build `run-ruby-inkling-iq3s.sh`
+pins) to answer one question: does Inkling show the same prefill/decode decline
+Qwen4 IQ3_XXS showed on this card (in-VRAM QSA prefill collapse at large allocated
+ctx — 842 → 177 tok/s at its 47,104 ceiling)?
+
+**No.** Metrics-delta harness (same lineage as the Qwen4 reports), server default
+ctx 32,768 / f16 KV / mtp 0:
+
+| | result |
+|---|---|
+| sanity | PASS (`17*23` → `391`, finish stop) |
+| ladder | prefill 247–260 tok/s flat 2.6k → 26k prompt; decode 80.1 → 68.8 (depth curve) |
+| prefix cache | 2,667 / 2,668 reused; 0.5 s vs 10.9 s |
+| 5-min sustain | prefill 257.0 → 257.0, decode 73.66 → 73.81; junction max 101 °C (throttle 110), power avg 136 / max 198 W |
+| long decode | 4,096 tok @ 73.6 avg — no in-sequence drift; deterministic output |
+| **ctx sweep** | **prefill 256.3–257.7 tok/s flat across ctx 4,096 → 73,728 (the fit ceiling); decode 73.7–74.3.** 98,304 refused by the fit check (clean error, not a crash) |
+
+The Qwen4 collapse mechanisms — in-VRAM QSA at large ctx, and the MTP1 chunk
+auto-shrink — are both absent from Inkling2's `inkling2_loop` architecture (no
+QSA, no MTP head, hybrid 32 KiB/token KV). Full write-up, sweep table, and
+vs-12-14-baseline comparison: [bench/REPORT-2026-12-19-v2.1.2.md](bench/REPORT-2026-12-19-v2.1.2.md);
+artifacts in [bench/2026-12-19-v2.1.2-stability/](bench/2026-12-19-v2.1.2-stability/).
+SHA-256 re-verified byte-identical to the 12-14 record.
+
 ## Other published Inkling numbers
 
 These are different machines, files, or builds. They are not this run.

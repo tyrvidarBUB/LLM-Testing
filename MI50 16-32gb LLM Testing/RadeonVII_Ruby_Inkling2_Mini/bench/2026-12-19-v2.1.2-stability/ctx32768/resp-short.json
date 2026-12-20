@@ -1,0 +1,25 @@
+{
+ "metrics_delta": {
+  "label": "short",
+  "n": 100001,
+  "prompt_tokens": 71.0,
+  "prefill_tok_s": 154.14759472837022,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 80.05137467078669,
+  "wall_s": 2.0658528804779053,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 71,
+   "cache_n": 0,
+   "prompt_ms": 460.59752100000003,
+   "predicted_n": 128,
+   "predicted_ms": 1598.973166,
+   "predicted_per_second": 80.05137467078669
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The user has provided a sentence: \"100001 The history of the Roman Empire began in the valley of the Tiber and grew through monarchy, republic, and principate into the largest state the western world had yet seen, its laws, roads, and latin outlasting the empire that spread them.\"\n\nThis looks like a prompt that might be from a dataset or a reading comprehension task. The number \"100001\" at the beginning suggests it's an item ID. The sentence itself is a historical statement. The user hasn't asked a specific question. They may want me to summarize, analyze"
+ }
+}

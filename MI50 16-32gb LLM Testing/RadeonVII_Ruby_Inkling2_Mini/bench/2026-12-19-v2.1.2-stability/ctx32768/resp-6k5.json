@@ -1,0 +1,25 @@
+{
+ "metrics_delta": {
+  "label": "6k5",
+  "n": 100003,
+  "prompt_tokens": 6643.0,
+  "prefill_tok_s": 255.58566120549,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 72.86372499767448,
+  "wall_s": 27.797576904296875,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 6643,
+   "cache_n": 0,
+   "prompt_ms": 25991.285933,
+   "predicted_n": 128,
+   "predicted_ms": 1756.704039,
+   "predicted_per_second": 72.86372499767447
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The user pasted a huge repeated sentence with a number \"100003\" at the start. No actual question. Likely they want something? The content is just repeated text. Need respond helpfully. Could summarize or note repetition. Need not reproduce huge text. We can say the text repeats the same sentence many times; here's a concise summary. Maybe mention if they want a summary/translation/etc. Need be careful: The repeated sentence is about Roman Empire. We can provide a concise version. No need to call more tools. Final answer concise.\n\nNeed consider if this is a prompt"
+ }
+}

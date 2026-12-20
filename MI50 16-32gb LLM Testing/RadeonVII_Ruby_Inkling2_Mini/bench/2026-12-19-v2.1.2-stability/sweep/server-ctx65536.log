@@ -1,0 +1,9 @@
+fit: weights 10.5 GB + buffers 4.1 GB + KV 32 KiB a token x 65536 tokens: 16.8 of 17.1 GB free (most that fits: --ctx 73728)
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 16368 MiB):
+  Device 0: AMD Radeon VII, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 16368 MiB
+load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+weights: 169 matrices + 534 arrays, 10.55 GB on the device, 4.2 s
+g9-server: warm-up 5.42 s (--no-warmup skips)
+g9-server: VRAM 16.3 of 17.2 GB in use
+g9-server: inkling-2-mini-iq3s on http://127.0.0.1:<port> (ctx 65536 a slot, 1 slots, mtp 0)
+g9-server: prompt 2668 (0 reused) 10.37 s, 128 generated (length), 74.3 tok/s

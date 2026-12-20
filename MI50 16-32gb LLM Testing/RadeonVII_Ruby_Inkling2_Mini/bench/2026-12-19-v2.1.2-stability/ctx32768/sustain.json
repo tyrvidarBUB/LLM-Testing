@@ -1,0 +1,332 @@
+{
+ "minutes": 5.0,
+ "iterations": 24,
+ "prefill_first3_avg": 256.9739836097861,
+ "prefill_last3_avg": 256.9878359232933,
+ "decode_first3_avg": 73.6565906133261,
+ "decode_last3_avg": 73.8125178480504,
+ "gpu": {
+  "samples": 63,
+  "junction_c_max": 101.0,
+  "junction_c_last": 91.0,
+  "power_w_avg": 135.93650793650792,
+  "power_w_max": 198.0
+ },
+ "trajectory": [
+  {
+   "t_s": 0.0,
+   "junction_c": 56.0,
+   "power_w": 22.0
+  },
+  {
+   "t_s": 5.0,
+   "junction_c": 90.0,
+   "power_w": 129.0
+  },
+  {
+   "t_s": 10.0,
+   "junction_c": 90.0,
+   "power_w": 161.0
+  },
+  {
+   "t_s": 15.0,
+   "junction_c": 85.0,
+   "power_w": 124.0
+  },
+  {
+   "t_s": 20.0,
+   "junction_c": 86.0,
+   "power_w": 125.0
+  },
+  {
+   "t_s": 25.0,
+   "junction_c": 85.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 30.0,
+   "junction_c": 86.0,
+   "power_w": 125.0
+  },
+  {
+   "t_s": 35.0,
+   "junction_c": 91.0,
+   "power_w": 189.0
+  },
+  {
+   "t_s": 40.0,
+   "junction_c": 88.0,
+   "power_w": 125.0
+  },
+  {
+   "t_s": 45.0,
+   "junction_c": 93.0,
+   "power_w": 169.0
+  },
+  {
+   "t_s": 50.0,
+   "junction_c": 88.0,
+   "power_w": 124.0
+  },
+  {
+   "t_s": 55.0,
+   "junction_c": 90.0,
+   "power_w": 111.0
+  },
+  {
+   "t_s": 60.0,
+   "junction_c": 90.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 65.0,
+   "junction_c": 89.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 70.0,
+   "junction_c": 96.0,
+   "power_w": 188.0
+  },
+  {
+   "t_s": 75.0,
+   "junction_c": 93.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 80.0,
+   "junction_c": 97.0,
+   "power_w": 164.0
+  },
+  {
+   "t_s": 85.0,
+   "junction_c": 96.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 90.0,
+   "junction_c": 92.0,
+   "power_w": 139.0
+  },
+  {
+   "t_s": 95.0,
+   "junction_c": 93.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 100.0,
+   "junction_c": 97.0,
+   "power_w": 186.0
+  },
+  {
+   "t_s": 105.0,
+   "junction_c": 95.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 110.0,
+   "junction_c": 93.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 115.0,
+   "junction_c": 91.0,
+   "power_w": 130.0
+  },
+  {
+   "t_s": 120.0,
+   "junction_c": 97.0,
+   "power_w": 113.0
+  },
+  {
+   "t_s": 125.0,
+   "junction_c": 94.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 130.0,
+   "junction_c": 92.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 135.1,
+   "junction_c": 94.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 140.1,
+   "junction_c": 96.0,
+   "power_w": 177.0
+  },
+  {
+   "t_s": 145.1,
+   "junction_c": 96.0,
+   "power_w": 113.0
+  },
+  {
+   "t_s": 150.1,
+   "junction_c": 96.0,
+   "power_w": 112.0
+  },
+  {
+   "t_s": 155.1,
+   "junction_c": 93.0,
+   "power_w": 134.0
+  },
+  {
+   "t_s": 160.1,
+   "junction_c": 96.0,
+   "power_w": 113.0
+  },
+  {
+   "t_s": 165.1,
+   "junction_c": 95.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 170.1,
+   "junction_c": 99.0,
+   "power_w": 113.0
+  },
+  {
+   "t_s": 175.1,
+   "junction_c": 96.0,
+   "power_w": 170.0
+  },
+  {
+   "t_s": 180.1,
+   "junction_c": 92.0,
+   "power_w": 164.0
+  },
+  {
+   "t_s": 185.1,
+   "junction_c": 96.0,
+   "power_w": 196.0
+  },
+  {
+   "t_s": 190.1,
+   "junction_c": 96.0,
+   "power_w": 113.0
+  },
+  {
+   "t_s": 195.1,
+   "junction_c": 92.0,
+   "power_w": 168.0
+  },
+  {
+   "t_s": 200.1,
+   "junction_c": 96.0,
+   "power_w": 170.0
+  },
+  {
+   "t_s": 205.1,
+   "junction_c": 97.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 210.1,
+   "junction_c": 99.0,
+   "power_w": 151.0
+  },
+  {
+   "t_s": 215.1,
+   "junction_c": 101.0,
+   "power_w": 188.0
+  },
+  {
+   "t_s": 220.1,
+   "junction_c": 92.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 225.1,
+   "junction_c": 95.0,
+   "power_w": 128.0
+  },
+  {
+   "t_s": 230.1,
+   "junction_c": 98.0,
+   "power_w": 115.0
+  },
+  {
+   "t_s": 235.1,
+   "junction_c": 99.0,
+   "power_w": 132.0
+  },
+  {
+   "t_s": 240.1,
+   "junction_c": 100.0,
+   "power_w": 198.0
+  },
+  {
+   "t_s": 245.1,
+   "junction_c": 92.0,
+   "power_w": 129.0
+  },
+  {
+   "t_s": 250.1,
+   "junction_c": 98.0,
+   "power_w": 140.0
+  },
+  {
+   "t_s": 255.1,
+   "junction_c": 97.0,
+   "power_w": 127.0
+  },
+  {
+   "t_s": 260.1,
+   "junction_c": 91.0,
+   "power_w": 131.0
+  },
+  {
+   "t_s": 265.1,
+   "junction_c": 97.0,
+   "power_w": 113.0
+  },
+  {
+   "t_s": 270.1,
+   "junction_c": 96.0,
+   "power_w": 112.0
+  },
+  {
+   "t_s": 275.1,
+   "junction_c": 98.0,
+   "power_w": 171.0
+  },
+  {
+   "t_s": 280.1,
+   "junction_c": 97.0,
+   "power_w": 130.0
+  },
+  {
+   "t_s": 285.1,
+   "junction_c": 91.0,
+   "power_w": 139.0
+  },
+  {
+   "t_s": 290.1,
+   "junction_c": 94.0,
+   "power_w": 112.0
+  },
+  {
+   "t_s": 295.1,
+   "junction_c": 97.0,
+   "power_w": 126.0
+  },
+  {
+   "t_s": 300.1,
+   "junction_c": 92.0,
+   "power_w": 112.0
+  },
+  {
+   "t_s": 305.1,
+   "junction_c": 97.0,
+   "power_w": 153.0
+  },
+  {
+   "t_s": 310.1,
+   "junction_c": 91.0,
+   "power_w": 126.0
+  }
+ ]
+}
