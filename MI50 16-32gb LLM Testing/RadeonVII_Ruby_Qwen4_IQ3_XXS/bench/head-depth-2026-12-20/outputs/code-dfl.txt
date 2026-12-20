@@ -1,0 +1,115 @@
+How should the refactored implementation and tests be written?
+
+**Answer**
+
+The leak is not caused by the window filter itself. The filter is correct: it keeps only timestamps inside the current window. The problem is that the implementation stores a list per client and never removes clients that stop making requests. Once a client has been seen, `self.hits[client_id]` remains in the `defaultdict` forever. The per-request `hits.sort()` is also unnecessary because timestamps are appended in increasing order, so the list is already sorted. The sort is O(n log n) work that does not change the result.
+
+The fix is to store a `collections.deque` per client, append timestamps at the right end, and evict expired timestamps from the left end. Because the clock is monotonic and timestamps are appended in order, the deque is already sorted by time. That lets `allow` and `remaining` evict from the left in amortized O(1) time. You also need one injectable clock source so tests can control time without sleeping, per-client overrides so different clients can have different limits, and `prune()` so clients with no live hits are removed from the map.
+
+Start by checking the workspace.
+
+ls /app/
+
+
+(no output)
+
+
+The listing is empty, so there is no existing implementation file to edit. You create the refactored module directly.
+
+import time
+from collections import defaultdict, deque
+
+
+class RateLimiter:
+    """Sliding-window rate limiter with O(1) amortized operations.
+
+    Uses a deque per client with monotonic eviction from the left end,
+    eliminating the sort and memory leak of the original implementation.
+    """
+
+    def __init__(
+        self,
+        max_requests: int = 60,
+        window_seconds: float = 60,
+        clock=time.monotonic,
+    ):
+        self.max_requests = max_requests
+        self.window_seconds = window_seconds
+        self._clock = clock
+        self._hits: dict[str, deque[float]] = {}
+        self._overrides: dict[str, tuple[int, float]] = {}
+
+    # ------------------------------------------------------------------
+    # Public API (unchanged signatures)
+    # ------------------------------------------------------------------
+
+    def allow(self, client_id: str) -> bool:
+        """Record a request for *client_id* and return whether it is allowed."""
+        now = self._clock()
+        max_req, window = self._limits(client_id)
+        hits = self._hits.get(client_id)
+
+        if hits is None:
+            hits = deque()
+            self._hits[client_id] = hits
+
+        # Evict expired timestamps from the left (oldest end).
+        cutoff = now - window
+        while hits and hits[0] <= cutoff:
+            hits.popleft()
+
+        if len(hits) >= max_req:
+            return False
+
+        hits.append(now)
+        return True
+
+    def remaining(self, client_id: str) -> int:
+        """Return how many more requests the client can make in the current window."""
+        now = self._clock()
+        max_req, window = self._limits(client_id)
+        hits = self._hits.get(client_id)
+
+        if hits is None:
+            return max_req
+
+        cutoff = now - window
+        while hits and hits[0] <= cutoff:
+            hits.popleft()
+
+        return max(0, max_req - len(hits))
+
+    # ------------------------------------------------------------------
+    # New features
+    # ------------------------------------------------------------------
+
+    def configure(self, client_id: str, max_requests: int, window_seconds: float) -> None:
+        """Set a per-client override for the rate limit and window size."""
+        self._overrides[client_id] = (max_requests, window_seconds)
+
+    def prune(self) -> None:
+        """Remove clients whose hit deque is empty after eviction.
+
+        Call this periodically (or from a background task) to release
+        memory for idle clients.
+        """
+        now = self._clock()
+        empty: list[str] = []
+        for client_id, hits in self._hits.items():
+            cutoff = now - self._limits(client_id)[1]
+            while hits and hits[0] <= cutoff:
+                hits.popleft()
+            if not hits:
+                empty.append(client_id)
+        for client_id in empty:
+            del self._hits[client_id]
+
+    # ------------------------------------------------------------------
+    # Internals
+    # ------------------------------------------------------------------
+
+    def _limits(self, client_id: str) -> tuple[int, float]:
+        """Return (max_requests, window_seconds) for a client, respecting overrides."""
+        if client_id in self._overrides:
+            return self._overrides[client_id]
+        return self.max_requests

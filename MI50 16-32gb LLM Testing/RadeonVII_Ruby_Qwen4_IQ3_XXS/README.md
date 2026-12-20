@@ -120,6 +120,17 @@ to plain greedy in every mode (verifier authoritative).
   near-constant 0.12–0.22 s (−0.6% at 25k prompts); adaptive width beats the full
   W=1–7 sweep; `G9_DFLASH_LOOKUP=0` neutral; 23-reply sustain flat (139.8 tok/s mean,
   acceptance 1.94→1.93); junction max 89 °C / 191 W of the 250 W cap; VRAM 15.7/17.2 GB.
+- **Head-depth test** (`bench/head-depth-2026-12-20/`): can the 16 GB card host a head
+  strong enough to neutralize DFlash2? No — the MI50's separate Q8_0 depth-4 head is
+  **refused by the fit gate** (needs 17.3 of 17.1 GB), and head+drafter (18.0 GB) does not
+  fit either, so the VII's DFlash2 is necessarily drafter-only. The built-in head at
+  `--mtp 2/4` (SpecCtl: adaptive depth-2 + n-gram lookup; `--mtp 2`≡`--mtp 4`, ceiling is 2)
+  is the strongest head the card has — code 145 / edit 184 / JSON 161 / math 134 tok/s, vs
+  `--mtp 1`'s 131/137/134/126. Against it DFlash2's margin **shrinks from +15…+48% to
+  +8…+15%** (code 167.1, edit 203.9, JSON 177.7, math 144.8) but is **not neutralized** —
+  the drafter still wins every machine workload, loses prose (−3.4%). Full neutralization
+  (~0%) needs the 32 GB separate head. Head strength decides the drafter's value,
+  monotonically: depth-1 → +15…+48%, SpecCtl depth-2 → +8…+15%, separate depth-4 → ~0%.
 
 ## Engine verdict
 
