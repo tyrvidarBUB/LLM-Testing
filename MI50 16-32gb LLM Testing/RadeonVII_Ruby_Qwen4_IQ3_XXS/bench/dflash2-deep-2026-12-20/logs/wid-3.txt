@@ -1,0 +1,11 @@
+How should the refactored implementation and tests be written?
+
+**Answer**
+
+The leak is not caused by the window filter itself. The filter is correct: it keeps only timestamps inside the current window. The problem is that the implementation stores a list per client and never removes clients that stop making requests. Once a client has been seen, `self.hits[client_id]` remains in the `defaultdict` forever. The per-request `hits.sort()` is also unnecessary because timestamps are appended in increasing order, so the list is already sorted. The sort is O(n log n) work that does not change the result.
+
+The fix is to store a `collections.deque` per client, append timestamps at the right end, and evict expired timestamps from the left end. Because the clock is monotonic and timestamps are appended in order, the deque is already sorted by time. That lets `allow` and `remaining` evict from the left in amortized O(1) time. You also need one injectable clock source so tests can control time without sleeping, per-client overrides so different clients can have different limits, and `prune()` so clients with no live hits are removed from the map.
+
+Start by checking the workspace.
+
+ls

@@ -100,6 +100,27 @@ Host-KV @ 262k strictly dominates in-VRAM @ 32k: same speed, 8× the context, no
 collapse band anywhere. MTP1 + host-KV does not fit 16 GB, so the +30% decode is only
 available at the 7k ctx price.
 
+## DFlash2 drafter (2026-12-20)
+
+`g9-gen --dflash` with the community Q8_0 drafter (foobarbif, sha256 `1e439e77…704a`,
+the same file the MI50 server run uses). Server mode does not fit 16 GB (MTP head +
+drafter = 18.0 vs 17.1 free), so this is the offline tool; replies are byte-identical
+to plain greedy in every mode (verifier authoritative).
+
+- **Morning round** (`bench/dflash2-2026-12-20/`): first native-DFlash2 measurements —
+  code +25.8% over MTP1 (168.7 vs 134.1 tok/s, 1.78× plain), edit +46%, JSON +31%,
+  prose tie; correctness gates (`--check-n` 0/540, `--check-pf` KLD 0.0108) pass.
+- **Deep re-run** (`bench/dflash2-deep-2026-12-20/`): same-session three-way across all
+  five workloads — plain 93–95 / MTP1 117–137 / **DFlash2 114–204** tok/s; DFlash2 beats
+  MTP1 by **+15…+48%** on machine-flavoured output (edit 203.5, JSON 177.2, code 167.4,
+  math 145.0) and loses 2.3% on free prose (113.8 vs 116.5 — where the 32 GB server's
+  DraftSwitch would pick MTP). Reproduces the morning within ±1.2%. The MTP1 head caps
+  at 1.66–1.96 tok/cycle on every workload; DFlash2's 7-wide drafting accepts 1.1–4.3
+  — predictability of the next tokens is the whole story. Tap-feed prefill cost is a
+  near-constant 0.12–0.22 s (−0.6% at 25k prompts); adaptive width beats the full
+  W=1–7 sweep; `G9_DFLASH_LOOKUP=0` neutral; 23-reply sustain flat (139.8 tok/s mean,
+  acceptance 1.94→1.93); junction max 89 °C / 191 W of the 250 W cap; VRAM 15.7/17.2 GB.
+
 ## Engine verdict
 
 ruby-gfx906 v2.1.3 on a single 16 GB Radeon VII with IQ3_XXS is solid for its class:
@@ -114,6 +135,7 @@ remains the engine's known gfx906 weakness; host-KV routes around it completely.
 `bench/` holds everything: `REPORT.md` (the full write-up), `deep.py` (harness),
 per-config result JSON + response text (`hostkv-262k/`, `hostkv-262k-final/`,
 `invram-32k/`, `invram-mtp0-7k/`, `invram-mtp1-7k/`, `invram-mtp1-7k-pchunk1024/`),
-console transcripts (`ladder-*.txt`, `sustain-*.txt`), and per-config engine logs
-(`console-*.log`: fit lines, host-KV lines, slot timings). `bench/results.csv`
+console transcripts (`ladder-*.txt`, `sustain-*.txt`), per-config engine logs
+(`console-*.log`: fit lines, host-KV lines, slot timings), and the two DFlash2 rounds
+(`dflash2-2026-12-20/`, `dflash2-deep-2026-12-20/`). `bench/results.csv`
 carries the headline rows.

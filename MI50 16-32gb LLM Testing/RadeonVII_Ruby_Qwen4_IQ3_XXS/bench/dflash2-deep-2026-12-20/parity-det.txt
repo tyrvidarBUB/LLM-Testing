@@ -1,0 +1,15 @@
+-- det-plain-a 2026-12-20T11:59:50-06:00
+   rc=0 prefill 394 tokens 1.90 s (207.9 tok/s) decode 256 tokens 2.75 s (93.2 tok/s) 
+-- det-plain-b 2026-12-20T12:00:02-06:00
+   rc=0 prefill 394 tokens 1.94 s (203.3 tok/s) decode 256 tokens 2.75 s (93.2 tok/s) 
+plain determinism: OK
+-- det-mtp1-a 2026-12-20T12:00:13-06:00
+   rc=0 prefill 394 tokens 1.89 s (208.8 tok/s) decode 256 tokens 2.10 s (121.8 tok/s) 
+-- det-mtp1-b 2026-12-20T12:00:25-06:00
+   rc=0 prefill 394 tokens 1.92 s (205.2 tok/s) decode 256 tokens 2.10 s (121.8 tok/s) 
+mtp1 determinism: OK
+-- det-dfl-a 2026-12-20T12:00:36-06:00
+   rc=0 prefill 394 tokens 2.00 s (196.8 tok/s) decode 256 tokens 2.09 s (122.3 tok/s) 
+-- det-dfl-b 2026-12-20T12:00:47-06:00
+   rc=0 prefill 394 tokens 1.97 s (200.2 tok/s) decode 256 tokens 2.09 s (122.3 tok/s) 
+dfl determinism: OK

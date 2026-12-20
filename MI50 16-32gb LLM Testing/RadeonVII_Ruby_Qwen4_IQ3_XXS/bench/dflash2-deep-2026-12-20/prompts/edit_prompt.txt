@@ -1,0 +1,38 @@
+Convert this Flask snippet to a FastAPI router, keeping endpoints and validation identical. Output ONLY the new file content, no prose.
+
+from flask import Flask, request, jsonify
+from pydantic import BaseModel, Field, validator
+
+app = Flask(__name__)
+
+class UserIn(BaseModel):
+    email: str
+    age: int = Field(ge=0, le=150)
+    name: str = Field(min_length=1, max_length=80)
+
+    @validator("email")
+    def lower_email(cls, v):
+        return v.lower().strip()
+
+USERS = {}
+
+@app.post("/users")
+def create_user():
+    data = UserIn(**request.json)
+    if data.email in USERS:
+        return jsonify(error="duplicate"), 409
+    USERS[data.email] = data.dict()
+    return jsonify(USERS[data.email]), 201
+
+@app.get("/users/<email>")
+def get_user(email):
+    u = USERS.get(email.lower())
+    if not u:
+        return jsonify(error="not found"), 404
+    return jsonify(u)
+
+@app.delete("/users/<email>")
+def delete_user(email):
+    if USERS.pop(email.lower(), None) is None:
+        return jsonify(error="not found"), 404
+    return "", 204
