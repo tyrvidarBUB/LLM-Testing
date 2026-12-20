@@ -90,7 +90,7 @@ Same session conditions (greedy, ctx 4096, G9_PCHUNK=1024, n=1024 unless noted; 
 - **Long context**: 167.0 tok/s at ctx 32768 — 0.6 ms of the drafter's window-2048 ring costs nothing measurable vs ctx 4096.
 - **Variance** (3 reps, code): plain 95.0/92.5/92.8 · MTP1 134.1/130.5/130.9 · DFlash2 168.7/167.1/167.2 — spread ≤ 2.4 %, DFlash2 wins +26…31 % every rep.
 - **Parity**: all 10 suite-2 comparisons byte-identical to the plain greedy baseline (plus the earlier suite).
-- Acceptance ordering matches predictability: edit/JSON (4.0–5.2 drafts, 3.1–4.3 held) > code (3.96/2.85) > math prose (4.02/3.10 hmm — math held 3.10 of 4.02, its prose *verification* rate is high but chains shorter) > chat prose (2.26/1.13).
+- Acceptance (drafted/held a cycle) tracks output predictability: **edit 5.22/4.25 (81 %)** > long-decode code 4.10/3.13 ≈ JSON 4.02/3.10 > code n=1024 3.96/2.85 > math 3.03/1.98 > chat prose 2.26/1.13.
 
 **Bottom line upgrade:** across five workloads DFlash2 beat MTP1 by +14…46 % on everything machine-generated-flavoured (code, edits, structured output) and tied on free prose. Predictability of the next 5–7 tokens is the whole story.
 
