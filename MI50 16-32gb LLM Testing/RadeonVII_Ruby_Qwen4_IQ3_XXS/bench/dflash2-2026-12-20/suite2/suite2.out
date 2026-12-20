@@ -1,0 +1,55 @@
+== workloads n=1024 ctx4096 2026-12-20T09:27:11-06:00
+-- json-plain 2026-12-20T09:27:11-06:00
+decode 1024 tokens 10.82 s (94.6 tok/s)
+-- json-mtp1 2026-12-20T09:27:35-06:00
+decode 1024 tokens 7.51 s (136.3 tok/s)
+-- json-dfl 2026-12-20T09:27:51-06:00
+decode 1024 tokens 5.73 s (178.7 tok/s)
+json mtp1 parity: OK
+json dflash parity: OK
+-- edit-plain 2026-12-20T09:28:06-06:00
+decode 315 tokens 3.33 s (94.7 tok/s)
+-- edit-mtp1 2026-12-20T09:28:17-06:00
+decode 315 tokens 2.26 s (139.4 tok/s)
+-- edit-dfl 2026-12-20T09:28:28-06:00
+decode 315 tokens 1.55 s (203.5 tok/s)
+edit mtp1 parity: OK
+edit dflash parity: OK
+-- math-plain 2026-12-20T09:28:39-06:00
+decode 1024 tokens 10.89 s (94.0 tok/s)
+-- math-mtp1 2026-12-20T09:28:59-06:00
+decode 1024 tokens 8.16 s (125.5 tok/s)
+-- math-dfl 2026-12-20T09:29:16-06:00
+decode 1024 tokens 7.14 s (143.3 tok/s)
+math mtp1 parity: OK
+math dflash parity: OK
+== long decode n=4096 with telemetry 2026-12-20T09:29:33-06:00
+-- long-plain 2026-12-20T09:29:33-06:00
+decode 4073 tokens 45.54 s (89.4 tok/s)
+-- long-mtp1 2026-12-20T09:30:32-06:00
+decode 4073 tokens 31.61 s (128.8 tok/s)
+-- long-dfl 2026-12-20T09:31:18-06:00
+decode 4073 tokens 23.84 s (170.8 tok/s)
+long-plain parity OK
+long-mtp1 parity OK
+long-dfl parity OK
+== long context ctx32768 2026-12-20T09:31:50-06:00
+-- ctx32k-plain 2026-12-20T09:31:50-06:00
+decode 1024 tokens 11.01 s (93.0 tok/s)
+-- ctx32k-dfl 2026-12-20T09:32:10-06:00
+decode 1024 tokens 6.13 s (167.0 tok/s)
+ctx32k parity OK
+== variance: 2 more reps of the headline triple 2026-12-20T09:32:25-06:00
+-- code-plain-b 2026-12-20T09:32:25-06:00
+decode 1024 tokens 11.07 s (92.5 tok/s)
+-- code-mtp1-b 2026-12-20T09:32:46-06:00
+decode 1024 tokens 7.85 s (130.5 tok/s)
+-- code-dfl-b 2026-12-20T09:33:07-06:00
+decode 1024 tokens 6.13 s (167.1 tok/s)
+-- code-plain-c 2026-12-20T09:33:22-06:00
+decode 1024 tokens 11.03 s (92.8 tok/s)
+-- code-mtp1-c 2026-12-20T09:33:42-06:00
+decode 1024 tokens 7.83 s (130.9 tok/s)
+-- code-dfl-c 2026-12-20T09:33:58-06:00
+decode 1024 tokens 6.12 s (167.2 tok/s)
+suite2 done 2026-12-20T09:34:13-06:00

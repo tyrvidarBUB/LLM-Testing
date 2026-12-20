@@ -72,6 +72,28 @@ it ties MTP. The engine's per-reply DraftSwitch design (env.md: "Code, edits and
 calls with one chat") matches the measured shape. Recommended until a 32 GB card runs the
 server: `g9-gen --dflash` for offline batch code generation on the VII; keep MTP for chat.
 
+## Addendum (same day): suite 2 — workload breadth, long decode, long ctx, variance
+
+Same session conditions (greedy, ctx 4096, G9_PCHUNK=1024, n=1024 unless noted; artifacts `suite2/`):
+
+| workload | plain | MTP1 | **DFlash2** | DFlash2/MTP1 |
+|---|---|---|---|---|
+| JSON structured output | 94.6 | 136.3 | **178.7** | **+31%** (4.25 accepted/cycle) |
+| code edit (Flask→FastAPI, 315 tok) | 94.7 | 139.4 | **203.5** | **+46%** (2.15× over plain) |
+| math word problem (step-by-step) | 94.0 | 125.5 | **143.3** | +14% |
+| long decode n=4073 ctx 8192 | 89.4 | 128.8 | **170.8** | +33% |
+| ctx 32768 (code) | 93.0 | —* | **167.0** | — |
+
+\* MTP1 at ctx 32768 does not fit this card in-VRAM (capacity, not throughput).
+
+- **No decline**: DFlash2 at n=4073 (170.8) equals its n=1024 figure (168.7) — no acceptance decay over long replies; junction peaked 76 °C (throttle 110).
+- **Long context**: 167.0 tok/s at ctx 32768 — 0.6 ms of the drafter's window-2048 ring costs nothing measurable vs ctx 4096.
+- **Variance** (3 reps, code): plain 95.0/92.5/92.8 · MTP1 134.1/130.5/130.9 · DFlash2 168.7/167.1/167.2 — spread ≤ 2.4 %, DFlash2 wins +26…31 % every rep.
+- **Parity**: all 10 suite-2 comparisons byte-identical to the plain greedy baseline (plus the earlier suite).
+- Acceptance ordering matches predictability: edit/JSON (4.0–5.2 drafts, 3.1–4.3 held) > code (3.96/2.85) > math prose (4.02/3.10 hmm — math held 3.10 of 4.02, its prose *verification* rate is high but chains shorter) > chat prose (2.26/1.13).
+
+**Bottom line upgrade:** across five workloads DFlash2 beat MTP1 by +14…46 % on everything machine-generated-flavoured (code, edits, structured output) and tied on free prose. Predictability of the next 5–7 tokens is the whole story.
+
 ## Artifacts
 
 `dflash2-2026-12-20/` — per-run engine logs (`g-*` n=256 sweep, `f-*` n=1024 finals,

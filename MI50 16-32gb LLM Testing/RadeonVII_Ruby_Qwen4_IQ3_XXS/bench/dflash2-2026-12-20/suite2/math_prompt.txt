@@ -1,0 +1,3 @@
+Solve step by step. Show your work, then give the final numeric answer on the last line as "ANSWER: <n>".
+
+A bakery sells croissants in boxes of 6 and macarons in trays of 12. For a wedding they must prepare at least 500 croissants and at least 350 macarons. Boxes cost 14 dollars and trays cost 22 dollars. They can transport at most 90 packages total. What is the minimum cost, in dollars, that satisfies all constraints?

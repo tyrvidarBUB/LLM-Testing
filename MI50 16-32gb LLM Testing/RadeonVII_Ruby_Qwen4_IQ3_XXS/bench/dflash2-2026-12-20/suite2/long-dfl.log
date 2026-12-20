@@ -1,0 +1,17 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 16368 MiB):
+  Device 0: AMD Radeon VII, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 16368 MiB
+g9-gen: MTP head: built-in | depth 0 (--mtp), gap 0 (off), draft vocab 0 (full)
+fit: weights 14.1 GB + buffers 2.2 GB + KV 23 KiB a token x 8192 tokens: 16.5 of 17.1 GB free (most that fits: --ctx 36864)
+g9: no tune table loaded (built-in kernel choices)
+weights: 555 matrices + 325 arrays, 14.07 GB on the device, 5.4 s
+qwen4: n-gram table ~/ai/FITQ/models/qwen4-iq3xxs/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf, 21.76 GB (host mmap)
+dflash2: ~/ai/FITQ/downloads/dflash2-foobarbif-q80.gguf: 0.28 GB on the card, taps at layers 20 24 28 32 36
+g9-gen: VRAM 15.8 of 17.2 GB in use
+
+
+prefill 394 tokens 2.02 s (195.2 tok/s)   decode 4073 tokens 23.84 s (170.8 tok/s)
+dflash: 987 cycles, 4.10 drafts and 3.13 accepted a cycle; draft 2.64 ms, verify 21.50 ms a cycle; confidence scale 0.93
+accepted: 197 167 117 92 79 103 46 186
+by place (tried, held, mean confidence): 987 0.80 0.82 | 719 0.87 0.89 | 573 0.88 0.91 | 457 0.91 0.94 | 358 0.94 0.95 | 241 0.96 0.98 | 194 0.96 0.96 |
+verify ms by columns: 7.7 13.9 16.8 19.0 21.4 23.7 27.1 29.4
+qwen4 ple gather: 988 calls 5429 tokens 254.167 ms (0.0468 ms a token; max call 12.659 ms)

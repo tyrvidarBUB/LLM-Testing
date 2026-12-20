@@ -1,0 +1,14 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 16368 MiB):
+  Device 0: AMD Radeon VII, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 16368 MiB
+g9-gen: MTP head: built-in | depth 1 (--mtp), gap 0 (off), draft vocab 0 (full)
+fit: weights 14.6 GB + buffers 2.2 GB + KV 26 KiB a token x 8192 tokens: 17.0 of 17.1 GB free (most that fits: --ctx 14336)
+g9: no tune table loaded (built-in kernel choices)
+weights: 574 matrices + 336 arrays, 14.55 GB on the device, 9.2 s
+qwen4: n-gram table ~/ai/FITQ/models/qwen4-iq3xxs/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf, 21.76 GB (host mmap)
+qwen35: MTP head: built-in
+g9-gen: VRAM 16.0 of 17.2 GB in use
+
+
+prefill 394 tokens 2.94 s (133.8 tok/s)   decode 4073 tokens 31.61 s (128.8 tok/s)
+mtp depth 1: 2119 cycles, 0.92 drafts accepted a cycle (92.2 %), 1.92 tokens a cycle; accepted-count histogram: 165 1954 0 0 0 0 0 0
+qwen4 ple gather: 2120 calls 4632 tokens 163.337 ms (0.0353 ms a token; max call 17.927 ms)
