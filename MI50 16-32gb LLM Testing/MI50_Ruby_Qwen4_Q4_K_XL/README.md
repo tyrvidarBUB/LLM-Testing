@@ -55,6 +55,14 @@ the sustained run.
 
 ## Comparison
 
+**vs the upstream reference MI50** (G0ldd1/ruby-gfx906 `bench/results.csv`, v2.1.3
+`9271139`, 2026-12-17, their card @ 190 W cap, cool ≤45 °C): server decode **158.8**
+(thinking off) vs **~167** here (thinking on, 225 W cap) — parity-plus, directionally
+the power headroom; their mtp0 128.6 and MTP-on 158.8–166.8 bracket the +25–30% MTP
+gain this run's ~167 lands on; their pp512 1813.4 is the `g9-gen` pure-prefill tool
+vs this run's server path (1,297–1,374) — measurement path, not card. Full table in
+`bench/REPORT.md` §6.
+
 Same harness, same engine build as the 2026-12-18 Radeon VII IQ3_XXS report:
 prefill ~1.9× (1,297–1,374 vs 697–716), decode ~1.85× (157.6–175.4 vs 85.3–96.0),
 same flat-sustain shape, cooler (88 vs 95 °C junction max). Different quant and
