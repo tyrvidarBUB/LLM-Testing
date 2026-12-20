@@ -1,0 +1,31 @@
+You maintain a Python rate limiter used by an API gateway. The current implementation has a bug: it counts requests per window but never evicts stale timestamps, so memory grows forever. It also does a redundant sort per request. Refactor the class to keep the public API identical (`allow(client_id) -> bool`, `remaining(client_id) -> int`), fix the leak, remove the sort, and add per-client window overrides.
+
+```python
+import time
+from collections import defaultdict
+
+class RateLimiter:
+    def __init__(self, max_requests=60, window_seconds=60):
+        self.max_requests = max_requests
+        self.window_seconds = window_seconds
+        self.hits = defaultdict(list)
+
+    def allow(self, client_id):
+        now = time.time()
+        hits = self.hits[client_id]
+        hits.sort()
+        recent = [t for t in hits if now - t < self.window_seconds]
+        if len(recent) >= self.max_requests:
+            self.hits[client_id] = recent
+            return False
+        recent.append(now)
+        self.hits[client_id] = recent
+        return True
+
+    def remaining(self, client_id):
+        now = time.time()
+        recent = [t for t in self.hits[client_id] if now - t < self.window_seconds]
+        return max(0, self.max_requests - len(recent))
+```
+
+Rewrite the code above. Requirements: use a deque with monotonic eviction from both ends, no sorting, one shared clock source injected for testability, per-client overrides via `configure(client_id, max_requests, window_seconds)`, O(1) amortized `allow`, and a `prune()` method that drops clients with no live hits so an idle map releases memory. Add a short pytest module covering eviction, override expiry, and prune.

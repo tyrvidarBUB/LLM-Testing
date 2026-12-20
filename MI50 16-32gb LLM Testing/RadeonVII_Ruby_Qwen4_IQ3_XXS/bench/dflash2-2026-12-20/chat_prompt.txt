@@ -1,0 +1,5 @@
+You are a helpful travel assistant.
+
+User: I'm planning a 5-day trip to Kyoto in late March with my two kids, ages 8 and 12. We love temples, food, and any hands-on experiences. Budget is moderate. Can you sketch a day-by-day itinerary, mention what to book in advance, and give a few practical tips about getting around with children?
+
+Assistant:
