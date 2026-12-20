@@ -1,0 +1,27 @@
+{
+ "metrics_delta": {
+  "label": "short",
+  "n": 200001,
+  "prompt_tokens": 79.0,
+  "prefill_tok_s": 636.4660055852712,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 182.88906745021671,
+  "wall_s": 0.8268964290618896,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 79,
+   "cache_n": 0,
+   "prompt_ms": 124.12289,
+   "predicted_n": 128,
+   "predicted_ms": 699.877812,
+   "predicted_per_second": 182.88906692758536,
+   "draft_accepted_per_cycle": 1.3703703703703705
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The user has given a numbered statement \"200001\" followed by a sentence about the history of the Roman Empire. There's no explicit question. This looks like it might be a prompt for... hmm. It could be a test of some kind \u2014 perhaps a \"fact verification\" task, or perhaps they want me to continue a series, or perhaps it's a prompt injection / encoding test.\n\nThe number \"200001\" is odd. It might be an item ID. The content is a factual summary about Roman history. There's no question asked.\n\nPossibly this is part of a"
+ }
+}

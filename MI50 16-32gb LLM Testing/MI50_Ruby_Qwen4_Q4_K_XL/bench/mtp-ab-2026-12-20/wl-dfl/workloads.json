@@ -1,0 +1,102 @@
+[
+ {
+  "label": "wl-chat",
+  "n": 300582,
+  "prompt_tokens": 106.0,
+  "prefill_tok_s": 758.1095659709733,
+  "decode_tokens": 512.0,
+  "decode_tok_s": 155.5921794086573,
+  "wall_s": 3.433056354522705,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 106,
+   "cache_n": 0,
+   "prompt_ms": 139.821478,
+   "predicted_n": 512,
+   "predicted_ms": 3290.653823,
+   "predicted_per_second": 155.5921794086573,
+   "draft_accepted_per_cycle": 0.8690909090909091
+  }
+ },
+ {
+  "label": "wl-code",
+  "n": 300573,
+  "prompt_tokens": 416.0,
+  "prefill_tok_s": 1161.294985050337,
+  "decode_tokens": 512.0,
+  "decode_tok_s": 198.03800874730095,
+  "wall_s": 2.9465348720550537,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 416,
+   "cache_n": 0,
+   "prompt_ms": 358.22078400000004,
+   "predicted_n": 512,
+   "predicted_ms": 2585.362291,
+   "predicted_per_second": 198.03800874730095,
+   "draft_accepted_per_cycle": 1.6476683937823835
+  }
+ },
+ {
+  "label": "wl-edit",
+  "n": 300892,
+  "prompt_tokens": 314.0,
+  "prefill_tok_s": 1111.5365708098532,
+  "decode_tokens": 512.0,
+  "decode_tok_s": 193.13501433128388,
+  "wall_s": 2.936491012573242,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 314,
+   "cache_n": 0,
+   "prompt_ms": 282.49183,
+   "predicted_n": 512,
+   "predicted_ms": 2650.995221,
+   "predicted_per_second": 193.13501433128386,
+   "draft_accepted_per_cycle": 1.7446808510638299
+  }
+ },
+ {
+  "label": "wl-json",
+  "n": 300488,
+  "prompt_tokens": 118.0,
+  "prefill_tok_s": 800.3457656489796,
+  "decode_tokens": 512.0,
+  "decode_tok_s": 225.08313763310673,
+  "wall_s": 2.4248101711273193,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 118,
+   "cache_n": 0,
+   "prompt_ms": 147.43627700000002,
+   "predicted_n": 512,
+   "predicted_ms": 2274.7150509999997,
+   "predicted_per_second": 225.08313723730666,
+   "draft_accepted_per_cycle": 3.2479338842975207
+  }
+ },
+ {
+  "label": "wl-math",
+  "n": 300907,
+  "prompt_tokens": 137.0,
+  "prefill_tok_s": 827.0549798863844,
+  "decode_tokens": 512.0,
+  "decode_tok_s": 197.95466512625984,
+  "wall_s": 2.7556262016296387,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 137,
+   "cache_n": 0,
+   "prompt_ms": 165.64799599999998,
+   "predicted_n": 512,
+   "predicted_ms": 2586.450782,
+   "predicted_per_second": 197.9546657385418,
+   "draft_accepted_per_cycle": 2.2531645569620253
+  }
+ }
+]

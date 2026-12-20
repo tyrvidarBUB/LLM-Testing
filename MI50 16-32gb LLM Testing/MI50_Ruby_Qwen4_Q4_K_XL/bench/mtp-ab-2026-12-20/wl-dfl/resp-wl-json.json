@@ -1,0 +1,27 @@
+{
+ "metrics_delta": {
+  "label": "wl-json",
+  "n": 300488,
+  "prompt_tokens": 118.0,
+  "prefill_tok_s": 800.3457656489796,
+  "decode_tokens": 512.0,
+  "decode_tok_s": 225.08313763310673,
+  "wall_s": 2.4248101711273193,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 118,
+   "cache_n": 0,
+   "prompt_ms": 147.43627700000002,
+   "predicted_n": 512,
+   "predicted_ms": 2274.7150509999997,
+   "predicted_per_second": 225.08313723730666,
+   "draft_accepted_per_cycle": 3.2479338842975207
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "[\n  {\n    \"sku\": \"ABC-1001\",\n    \"name\": \"Nimbus Pro 14 Ultrabook\",\n    \"category\": \"laptop\",\n    \"price\": 1299.99,\n    \"stock\": 14,\n    \"rating\": 4.6,\n    \"tags\": [\"ultrabook\", \"business\", \"long-battery\"],\n    \"in_stock\": true\n  },\n  {\n    \"sku\": \"ABC-1002\",\n    \"name\": \"Vertex X9 Gaming Laptop\",\n    \"category\": \"laptop\",\n    \"price\": 1899.5,\n    \"stock\": 6,\n    \"rating\": 4.4,\n    \"tags\": [\"gaming\", \"rgb\", \"high-refresh\"],\n    \"in_stock\": true\n  },\n  {\n    \"sku\": \"ABC-1003\",\n    \"name\": \"Aero Slim 13 Student Edition\",\n    \"category\": \"laptop\",\n    \"price\": 749.0,\n    \"stock\": 0,\n    \"rating\": 4.1,\n    \"tags\": [\"budget\", \"portable\", \"student\"],\n    \"in_stock\": false\n  },\n  {\n    \"sku\": \"ABC-2001\",\n    \"name\": \"Pulse 12 5G Smartphone\",\n    \"category\": \"phone\",\n    \"price\": 899.95,\n    \"stock\": 42,\n    \"rating\": 4.7,\n    \"tags\": [\"5g\", \"flagship\", \"triple-camera\"],\n    \"in_stock\": true\n  },\n  {\n    \"sku\": \"ABC-2002\",\n    \"name\": \"Echo Lite A20\",\n    \"category",
+  "reasoning_content": "The JSON array must be output with 12 records, and the keys are exactly: sku, name, category, price, stock, rating, tags, in_stock. SKU pattern is ABC-#### (4 digits). Price has 2 decimal places, rating has 1 decimal place, tags are 2 to 4 strings, in_stock is a boolean value (probably stock > 0). Output only valid JSON."
+ }
+}

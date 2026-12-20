@@ -1,0 +1,10 @@
+LANGUAGE=en_US
+PWD=~/ai
+HOME=~
+LANG=en_US.UTF-8
+HIP_PATH=~/ai/rocm-gfx906/root/opt/rocm/core-10.0
+HIP_VISIBLE_DEVICES=0
+USER=tyrvidar
+ROCM_PATH=~/ai/rocm-gfx906/root/opt/rocm/core-10.0
+LD_LIBRARY_PATH=~/ai/rocm-gfx906/root/opt/rocm/core-10.0/lib:~/ai/rocm-gfx906/root/opt/rocm/core-10.0/lib/llvm/lib
+PATH=~/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:~/.lmstudio/bin

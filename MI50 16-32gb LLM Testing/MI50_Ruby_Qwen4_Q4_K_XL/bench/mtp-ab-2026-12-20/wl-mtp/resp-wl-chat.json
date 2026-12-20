@@ -1,0 +1,27 @@
+{
+ "metrics_delta": {
+  "label": "wl-chat",
+  "n": 300577,
+  "prompt_tokens": 106.0,
+  "prefill_tok_s": 758.4763235318825,
+  "decode_tokens": 512.0,
+  "decode_tok_s": 159.56215217986835,
+  "wall_s": 3.3512048721313477,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 106,
+   "cache_n": 0,
+   "prompt_ms": 139.753868,
+   "predicted_n": 512,
+   "predicted_ms": 3208.7809859999998,
+   "predicted_per_second": 159.56215217986835,
+   "draft_accepted_per_cycle": 0.8759124087591241
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The user wants a 5-day Kyoto itinerary in late March with kids ages 8 and 12, interests: temples, food, hands-on experiences, moderate budget. They want day-by-day itinerary, advance bookings, practical tips for getting around with children.\n\nLate March in Kyoto: cherry blossom season \u2014 late March is often peak bloom (some years bloom starts late March). So sakura is a big deal. Also note: cherry blossom = crowds, need to book early, hotels expensive.\n\nLet me build a solid itinerary.\n\nKey considerations:\n- Kids 8 and 12: attention spans, need variety, not too many temples in a row\n- Hands-on: kimono dressing, tea ceremony, sushi making, ninja experience, Kyoto Railway Museum, Manga museum, Arashiyama monkey park, bamboo grove, Toei Kyoto Studio (too far maybe), Sanjusangen-do, Kiyomizu-dera, Nishiki Market, Tofuku-ji, Fushimi Inari, Kinkaku-ji, Gion, Kinkakuji, Nijijo Castle (12-year-old might find it boring, 8-year-old too), Kyoto Railway Museum (excellent for kids), Nintendo Museum (opened Oct 2024, requires lottery/advance booking \u2014 great for kids), Team Lab? TeamLab Botanical Garden Osaka. Nara day trip with deer \u2014 great for kids, 45 min by train.\n- Food: Nishiki Market, ramen, matcha everything, taiyaki, obanzai, okonomiyaki, mochi pounding experience, kaiseki (maybe splurge once), Nishiki Market food walks, Kyoto Station building food halls (10th floor Ramen Koji), Depachika at Takashimaya/Daimaru.\n\nAdvance bookings:\n- Cherry blossom season: hotels 3-6 months ahead\n- Nintendo Museum: tickets via lottery, opens ~2 months prior (actually tickets go on sale ~2 months in advance, lottery). Worth mentioning.\n- Popular restaurants: book well ahead\n- Tea ceremony / sushi class / kimono rental: book a few days-week ahead\n- Arashiyama: go early\n- ICOCA cards for kids (child IC card requires proof of age at counter \u2014 kids under 6 free, 6-11 child fare, 12+ adult fare). Important: 8-year-old = child fare, 1"
+ }
+}

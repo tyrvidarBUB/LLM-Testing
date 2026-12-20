@@ -1,0 +1,82 @@
+[
+ {
+  "label": "short",
+  "n": 200001,
+  "prompt_tokens": 79.0,
+  "prefill_tok_s": 640.1047606794962,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 186.76255873518346,
+  "wall_s": 0.8118770122528076,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 79,
+   "cache_n": 0,
+   "prompt_ms": 123.41729799999999,
+   "predicted_n": 128,
+   "predicted_ms": 685.362216,
+   "predicted_per_second": 186.7625571001714,
+   "draft_accepted_per_cycle": 1.3272727272727274
+  }
+ },
+ {
+  "label": "2k6",
+  "n": 200002,
+  "prompt_tokens": 2529.0,
+  "prefill_tok_s": 1297.6057686119868,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 177.07562619163767,
+  "wall_s": 2.6799051761627197,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 2529,
+   "cache_n": 0,
+   "prompt_ms": 1948.974073,
+   "predicted_n": 128,
+   "predicted_ms": 722.8549859999999,
+   "predicted_per_second": 177.07562717150574,
+   "draft_accepted_per_cycle": 1.2280701754385965
+  }
+ },
+ {
+  "label": "6k5",
+  "n": 200003,
+  "prompt_tokens": 6279.0,
+  "prefill_tok_s": 1355.98235564143,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 162.08958394984862,
+  "wall_s": 5.43608832359314,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 6279,
+   "cache_n": 0,
+   "prompt_ms": 4630.591227,
+   "predicted_n": 128,
+   "predicted_ms": 789.6867749999999,
+   "predicted_per_second": 162.08958292355854,
+   "draft_accepted_per_cycle": 1.0158730158730158
+  }
+ },
+ {
+  "label": "26k",
+  "n": 200004,
+  "prompt_tokens": 25029.0,
+  "prefill_tok_s": 1374.2048917013426,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 161.73156076048159,
+  "wall_s": 19.029335260391235,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 25029,
+   "cache_n": 0,
+   "prompt_ms": 18213.441207,
+   "predicted_n": 128,
+   "predicted_ms": 791.434882,
+   "predicted_per_second": 161.73156239530013,
+   "draft_accepted_per_cycle": 1.098360655737705
+  }
+ }
+]

@@ -97,9 +97,35 @@ unchanged, two parallel streams serialize cleanly on the single slot, 0 request 
 Verdict: GO — the drafter is a free upgrade for agent workloads (JSON +47% over prose
 decode, 3.32 drafts/cycle where output is predictable).
 
+## MTP-only vs DFlash2 same-window A/B (2026-12-20, evening)
+
+The morning round had no MTP-only control on the same prompts. This round took that
+window — 2 min 26 s of downtime, stack restored via the original launcher — and ran both
+arms back-to-back through the identical harness (metrics-delta, greedy, thinking on):
+
+| workload | MTP-only | + DFlash2 | Δ | MTP acc/cyc | DFlash2 acc/cyc |
+|---|--:|--:|--:|--:|--:|
+| chat | 159.6 | 155.6 | −2.5% | 0.88 | 0.87 |
+| code | 200.8 | 198.0 | −1.4% | 1.63 | 1.65 |
+| edit | 194.1 | 193.1 | −0.5% | 1.50 | 1.74 |
+| json | 224.7 | 225.1 | +0.2% | 2.48 | 3.25 |
+| math | 191.2 | 198.0 | +3.6% | 1.48 | 2.25 |
+
+**The drafter adds ~nothing end-to-end on this config.** The depth-4 head already converts
+predictability into 2.5–3.5 tok/cycle; where the switch picks DFlash2 (edit/json/math)
+acceptance rises +16…+52%/cycle, but the wider verify eats the gain (≤ +3.6% wall-clock).
+Cross-arm parity 5/5 byte-identical (content + reasoning); tap-feed prefill cost −0.4…−2.5%
+(confirms the morning). This corrects the morning's "free upgrade" framing, which compared
+JSON workloads against prose sustain: MTP-only reaches JSON 224.7 tok/s on its own. The
+VII's +15…+48% over MTP was real but baseline-specific (depth-1 head, no switch) — head
+strength, not card or quant, decides what the drafter is worth. Full write-up in
+`bench/mtp-ab-2026-12-20/`.
+
 ## Artifacts
 
 `bench/` holds everything: `REPORT.md` (full write-up), `deep.py` (harness),
 `run-2026-12-19/` (sanity, ladder + per-stage response JSON with timings, reuse,
-sustain with per-sample thermal trajectory), and `dflash2-2026-12-20/` (the DFlash2
-round: report, harness, run artifacts, prompt files).
+sustain with per-sample thermal trajectory), `dflash2-2026-12-20/` (the DFlash2
+round: report, harness, run artifacts, prompt files), and `mtp-ab-2026-12-20/`
+(the same-window MTP-only-vs-DFlash2 A/B: report, swap script, both arms'
+artifacts, pre-swap snapshot, telemetry).

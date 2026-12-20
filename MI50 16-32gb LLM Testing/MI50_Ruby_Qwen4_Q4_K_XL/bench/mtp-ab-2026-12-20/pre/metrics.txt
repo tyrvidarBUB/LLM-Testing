@@ -1,0 +1,67 @@
+# HELP llamacpp:prompt_tokens_total Prompt tokens processed (a reused prefix is not counted).
+# TYPE llamacpp:prompt_tokens_total counter
+llamacpp:prompt_tokens_total 1262953
+# HELP llamacpp:prompt_seconds_total Prompt processing time.
+# TYPE llamacpp:prompt_seconds_total counter
+llamacpp:prompt_seconds_total 966.9896424
+# HELP llamacpp:tokens_predicted_total Generated tokens.
+# TYPE llamacpp:tokens_predicted_total counter
+llamacpp:tokens_predicted_total 198215
+# HELP llamacpp:tokens_predicted_seconds_total Generation time.
+# TYPE llamacpp:tokens_predicted_seconds_total counter
+llamacpp:tokens_predicted_seconds_total 1148.68368
+# HELP llamacpp:prompt_tokens_seconds Average prompt throughput (tokens/s).
+# TYPE llamacpp:prompt_tokens_seconds gauge
+llamacpp:prompt_tokens_seconds 1306.06673
+# HELP llamacpp:predicted_tokens_seconds Average generation throughput (tokens/s).
+# TYPE llamacpp:predicted_tokens_seconds gauge
+llamacpp:predicted_tokens_seconds 172.5583843
+# HELP ruby_prompt_tokens_reused_total Prompt tokens taken from the kept prefix instead of processed.
+# TYPE ruby_prompt_tokens_reused_total counter
+ruby_prompt_tokens_reused_total 10180494
+# HELP ruby_requests_total Finished requests.
+# TYPE ruby_requests_total counter
+ruby_requests_total 227
+# HELP ruby_request_errors_total Requests that ended with an error.
+# TYPE ruby_request_errors_total counter
+ruby_request_errors_total 0
+# HELP llamacpp:requests_processing Requests running.
+# TYPE llamacpp:requests_processing gauge
+llamacpp:requests_processing 0
+# HELP llamacpp:requests_deferred Requests waiting for a slot.
+# TYPE llamacpp:requests_deferred gauge
+llamacpp:requests_deferred 0
+# HELP ruby_prefill_progress Prompt read progress, 0..1: tokens read of the tokens to read (no label: the slot that started reading last).
+# TYPE ruby_prefill_progress gauge
+ruby_prefill_progress 0
+ruby_prefill_progress{slot="0"} 0
+# HELP ruby_prefill_tok_s Prompt read rate over the last chunk, tok/s (0 until the first chunk is read).
+# TYPE ruby_prefill_tok_s gauge
+ruby_prefill_tok_s 0
+ruby_prefill_tok_s{slot="0"} 0
+# HELP ruby_prefill_tokens_done Prompt tokens read so far.
+# TYPE ruby_prefill_tokens_done gauge
+ruby_prefill_tokens_done 0
+ruby_prefill_tokens_done{slot="0"} 0
+# HELP ruby_prefill_tokens_total Prompt tokens to read (0: not reading).
+# TYPE ruby_prefill_tokens_total gauge
+ruby_prefill_tokens_total 0
+ruby_prefill_tokens_total{slot="0"} 0
+# HELP ruby_prefill_slot The slot that started reading last (-1: none reads).
+# TYPE ruby_prefill_slot gauge
+ruby_prefill_slot -1
+# HELP ruby_ctx_tokens Context length of a slot.
+# TYPE ruby_ctx_tokens gauge
+ruby_ctx_tokens 262144
+# HELP ruby_slots Slots.
+# TYPE ruby_slots gauge
+ruby_slots 1
+# HELP ruby_kv_host 1 if the KV cache is in host RAM (--kv-host / G9_KV_HOST).
+# TYPE ruby_kv_host gauge
+ruby_kv_host 0
+# HELP ruby_vram_used_bytes VRAM in use on the GPU.
+# TYPE ruby_vram_used_bytes gauge
+ruby_vram_used_bytes 3.097585254e+10
+# HELP ruby_vram_total_bytes VRAM on the GPU.
+# TYPE ruby_vram_total_bytes gauge
+ruby_vram_total_bytes 3.434296115e+10

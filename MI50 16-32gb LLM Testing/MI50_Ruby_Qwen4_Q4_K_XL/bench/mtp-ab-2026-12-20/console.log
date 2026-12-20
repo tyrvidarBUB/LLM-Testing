@@ -1,0 +1,78 @@
+[2026-12-20T12:29:18-06:00] === MI50 MTP-only vs DFlash2 same-window A/B ===
+[2026-12-20T12:29:18-06:00] phase A: snapshot live dflash stack
+[2026-12-20T12:29:19-06:00]   live engine verified: pid 65510, dflash stack, VRAM 31087558656 B
+[2026-12-20T12:29:19-06:00]   HIP env of live engine: HIP_VISIBLE_DEVICES=0 ROCM_PATH=~/ai/rocm-gfx906/root/opt/rocm/core-10.0 
+[2026-12-20T12:29:19-06:00] go-delay 120 s so the agent's message delivers before the engine stops
+[2026-12-20T12:31:19-06:00] phase B: stopping the live dflash stack (AGENT SESSION DROPS NOW)
+[2026-12-20T12:31:23-06:00]   stack down, VRAM 21131264 B, ports free
+[2026-12-20T12:31:23-06:00] phase C: MTP-only arm (--mtp auto, no --dflash)
+[2026-12-20T12:31:23-06:00]   engine 'mtp' started pid 81429 (log ~/ai/FITQ/logs/ab/mtp-server.log)
+[2026-12-20T12:31:38-06:00]   MTP engine healthy; fit lines:
+    g9-server: MTP head: ~/ai/models/qwen4-35b-a3b/mtp-Qwen4-35B-A3B-1207-Q8_0.gguf (found next to the model) | depth 4 (auto: the head file's 3, raised), gap 4 (the head file's), draft vocab 65536 (the head file's), controller off (the head file's settings)
+    fit: weights 24.8 GB + buffers 2.5 GB + KV 15 KiB a token x 262144 tokens: 31.3 of 34.3 GB free (most that fits: --ctx 452608)
+    ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+      Device 0: AMD Instinct MI60 / MI50, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+    qwen35: MTP head: ~/ai/models/qwen4-35b-a3b/mtp-Qwen4-35B-A3B-1207-Q8_0.gguf (a separate file; the built-in head is not loaded)
+    g9-server: VRAM 30.6 of 34.3 GB in use
+    g9-server: qwen4-35b-a3b-ud-q4_k_xl on http://127.0.0.1:<port> (ctx 262144 a slot, 1 slots, mtp 4)
+    sanity: health=ok reply='391' PASS (0.2 s)
+  phase sanity done in 0 s
+    [wl-chat] prompt 106 tok -> prefill 758.5 tok/s | gen 512 tok -> decode 159.6 tok/s | drafts/cycle 0.88 | wall 3.4 s
+    [wl-code] prompt 416 tok -> prefill 1189.1 tok/s | gen 512 tok -> decode 200.8 tok/s | drafts/cycle 1.63 | wall 2.9 s
+    [wl-edit] prompt 314 tok -> prefill 1138.4 tok/s | gen 512 tok -> decode 194.1 tok/s | drafts/cycle 1.50 | wall 2.9 s
+    [wl-json] prompt 118 tok -> prefill 811.9 tok/s | gen 512 tok -> decode 224.7 tok/s | drafts/cycle 2.48 | wall 2.4 s
+    [wl-math] prompt 137 tok -> prefill 837.8 tok/s | gen 512 tok -> decode 191.2 tok/s | drafts/cycle 1.48 | wall 2.8 s
+  phase workloads done in 14 s
+    [short] prompt 79 tok -> prefill 640.1 tok/s | gen 128 tok -> decode 186.8 tok/s | drafts/cycle 1.33 | wall 0.8 s
+    [2k6] prompt 2529 tok -> prefill 1297.6 tok/s | gen 128 tok -> decode 177.1 tok/s | drafts/cycle 1.23 | wall 2.7 s
+    [6k5] prompt 6279 tok -> prefill 1356.0 tok/s | gen 128 tok -> decode 162.1 tok/s | drafts/cycle 1.02 | wall 5.4 s
+    [26k] prompt 25029 tok -> prefill 1374.2 tok/s | gen 128 tok -> decode 161.7 tok/s | drafts/cycle 1.10 | wall 19.0 s
+    [51k] skipped (target 51500 > max-prompt 27000)
+    [100k] skipped (target 100500 > max-prompt 27000)
+  phase ladder done in 28 s
+[2026-12-20T12:32:21-06:00]   MTP arm done
+[2026-12-20T12:32:21-06:00] phase D: DFlash2 arm (--mtp auto --dflash, launcher config)
+[2026-12-20T12:32:21-06:00]   stopping engine pid 81429
+[2026-12-20T12:32:25-06:00]   VRAM free (21131264 B)
+[2026-12-20T12:32:25-06:00]   engine 'dfl' started pid 81624 (log ~/ai/FITQ/logs/ab/dfl-server.log)
+[2026-12-20T12:32:40-06:00]   dflash engine healthy; fit lines:
+    g9-server: MTP head: ~/ai/models/qwen4-35b-a3b/mtp-Qwen4-35B-A3B-1207-Q8_0.gguf (found next to the model) | depth 4 (auto: the head file's 3, raised), gap 4 (the head file's), draft vocab 65536 (the head file's), controller off (the head file's settings)
+    fit: weights 25.7 GB + buffers 2.5 GB + KV 15 KiB a token x 262144 tokens: 32.3 of 34.3 GB free (most that fits: --ctx 394240)
+    ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+      Device 0: AMD Instinct MI60 / MI50, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+    qwen35: MTP head: ~/ai/models/qwen4-35b-a3b/mtp-Qwen4-35B-A3B-1207-Q8_0.gguf (a separate file; the built-in head is not loaded)
+    dflash2: ~/ai/models/qwen4-35b-a3b/dflash2-Qwen4-35B-A3B-Q8_0.gguf: 0.28 GB on the card, taps at layers 20 24 28 32 36
+    g9-server: VRAM 30.9 of 34.3 GB in use
+    g9-server: qwen4-35b-a3b-ud-q4_k_xl on http://127.0.0.1:<port> (ctx 262144 a slot, 1 slots, mtp 4)
+    sanity: health=ok reply='391' PASS (0.2 s)
+  phase sanity done in 0 s
+    [wl-chat] prompt 106 tok -> prefill 758.1 tok/s | gen 512 tok -> decode 155.6 tok/s | drafts/cycle 0.87 | wall 3.4 s
+    [wl-code] prompt 416 tok -> prefill 1161.3 tok/s | gen 512 tok -> decode 198.0 tok/s | drafts/cycle 1.65 | wall 2.9 s
+    [wl-edit] prompt 314 tok -> prefill 1111.5 tok/s | gen 512 tok -> decode 193.1 tok/s | drafts/cycle 1.74 | wall 2.9 s
+    [wl-json] prompt 118 tok -> prefill 800.3 tok/s | gen 512 tok -> decode 225.1 tok/s | drafts/cycle 3.25 | wall 2.4 s
+    [wl-math] prompt 137 tok -> prefill 827.1 tok/s | gen 512 tok -> decode 198.0 tok/s | drafts/cycle 2.25 | wall 2.8 s
+  phase workloads done in 15 s
+    [short] prompt 79 tok -> prefill 636.5 tok/s | gen 128 tok -> decode 182.9 tok/s | drafts/cycle 1.37 | wall 0.8 s
+    [2k6] prompt 2529 tok -> prefill 1265.1 tok/s | gen 128 tok -> decode 179.0 tok/s | drafts/cycle 1.35 | wall 2.7 s
+    [6k5] prompt 6279 tok -> prefill 1340.1 tok/s | gen 128 tok -> decode 160.6 tok/s | drafts/cycle 1.08 | wall 5.5 s
+    [26k] prompt 25029 tok -> prefill 1368.9 tok/s | gen 128 tok -> decode 155.8 tok/s | drafts/cycle 1.06 | wall 19.2 s
+    [51k] skipped (target 51500 > max-prompt 27000)
+    [100k] skipped (target 100500 > max-prompt 27000)
+  phase ladder done in 28 s
+[2026-12-20T12:33:23-06:00]   DFlash2 arm done
+[2026-12-20T12:33:23-06:00] phase D2: cross-arm parity (MTP-only vs DFlash2 replies, greedy temp 0)
+  chat: content+reasoning IDENTICAL (content 0 vs 0 chars)
+  code: content+reasoning IDENTICAL (content 0 vs 0 chars)
+  edit: content+reasoning IDENTICAL (content 0 vs 0 chars)
+  json: content+reasoning IDENTICAL (content 971 vs 971 chars)
+  math: content+reasoning IDENTICAL (content 0 vs 0 chars)
+  cross-arm parity: OK
+[2026-12-20T12:33:23-06:00] phase E: restore the full stack via the original launcher
+[2026-12-20T12:33:23-06:00]   stopping engine pid 81624
+[2026-12-20T12:33:27-06:00]   VRAM free (21131264 B)
+[2026-12-20T12:33:27-06:00] restoring full stack via ~/ai/run-ruby-qwen4-q4kxl-dflash.sh (detached, console -> ~/ai/FITQ/logs/ab/restored-stack-console.log)
+[2026-12-20T12:33:42-06:00]   engine healthy via restored launcher
+[2026-12-20T12:33:45-06:00]   verify: alias-listed=1 ui8098=yes lan8089=yes pidfile=yes vram=31051694080 B
+[2026-12-20T12:33:45-06:00] FULL STACK RESTORED — agent session can reconnect
+[2026-12-20T12:33:45-06:00] === A/B complete: MTP arm in ~/ai/FITQ/logs/ab/wl-mtp + ~/ai/FITQ/logs/ab/lad-mtp, DFlash2 arm in ~/ai/FITQ/logs/ab/wl-dfl + ~/ai/FITQ/logs/ab/lad-dfl ===
+[2026-12-20T12:33:45-06:00] mi50_mtp_ab exit rc=0 restored=1

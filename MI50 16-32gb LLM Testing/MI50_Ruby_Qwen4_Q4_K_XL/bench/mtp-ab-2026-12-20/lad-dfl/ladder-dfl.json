@@ -1,0 +1,82 @@
+[
+ {
+  "label": "short",
+  "n": 200001,
+  "prompt_tokens": 79.0,
+  "prefill_tok_s": 636.4660055852712,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 182.88906745021671,
+  "wall_s": 0.8268964290618896,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 79,
+   "cache_n": 0,
+   "prompt_ms": 124.12289,
+   "predicted_n": 128,
+   "predicted_ms": 699.877812,
+   "predicted_per_second": 182.88906692758536,
+   "draft_accepted_per_cycle": 1.3703703703703705
+  }
+ },
+ {
+  "label": "2k6",
+  "n": 200002,
+  "prompt_tokens": 2529.0,
+  "prefill_tok_s": 1265.1399691556876,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 179.0081880722674,
+  "wall_s": 2.7222745418548584,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 2529,
+   "cache_n": 0,
+   "prompt_ms": 1998.9883029999999,
+   "predicted_n": 128,
+   "predicted_ms": 715.0510879999999,
+   "predicted_per_second": 179.0081885729541,
+   "draft_accepted_per_cycle": 1.3518518518518519
+  }
+ },
+ {
+  "label": "6k5",
+  "n": 200003,
+  "prompt_tokens": 6279.0,
+  "prefill_tok_s": 1340.1172225612418,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 160.55207234907883,
+  "wall_s": 5.498379230499268,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 6279,
+   "cache_n": 0,
+   "prompt_ms": 4685.411018,
+   "predicted_n": 128,
+   "predicted_ms": 797.249137,
+   "predicted_per_second": 160.55207093940072,
+   "draft_accepted_per_cycle": 1.0819672131147542
+  }
+ },
+ {
+  "label": "26k",
+  "n": 200004,
+  "prompt_tokens": 25029.0,
+  "prefill_tok_s": 1368.8987926423404,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 155.76156997245977,
+  "wall_s": 19.15957736968994,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 25029,
+   "cache_n": 0,
+   "prompt_ms": 18284.039797999998,
+   "predicted_n": 128,
+   "predicted_ms": 821.7688079999999,
+   "predicted_per_second": 155.76157035154833,
+   "draft_accepted_per_cycle": 1.064516129032258
+  }
+ }
+]

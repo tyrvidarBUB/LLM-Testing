@@ -1,0 +1,12 @@
+engine pid: 65510
+    PID    PPID CMD
+  65510   65492 ~/ai/ruby-gfx906/build-v213/bin/g9-server ~/ai/models/qwen4-35b-a3b/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf --host 127.0.0.1 --port <port> --ctx 262144 --kv q8_0 --mtp auto --dflash ~/ai/models/qwen4-35b-a3b/dflash2-Qwen4-35B-A3B-Q8_0.gguf --mmproj ~/ai/models/qwen4-35b-a3b/mmproj-BF16.gguf --alias qwen4-35b-a3b-ud-q4_k_xl
+
+== pidfile ==
+65510
+65511
+65515
+
+== ui/lan ==
+65511 python3 ~/ai/ruby-ui/serve.py
+65515 python3 ~/ai/ruby-qwen4-q4-lan.py
