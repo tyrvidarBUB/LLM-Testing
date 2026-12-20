@@ -1,0 +1,27 @@
+{
+ "metrics_delta": {
+  "label": "100k",
+  "n": 200006,
+  "prompt_tokens": 96729.0,
+  "prefill_tok_s": 1339.3375748149895,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 162.24706095153067,
+  "wall_s": 73.14786386489868,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 96729,
+   "cache_n": 0,
+   "prompt_ms": 72221.523417,
+   "predicted_n": 128,
+   "predicted_ms": 788.920246,
+   "predicted_per_second": 162.247072057015,
+   "draft_accepted_per_cycle": 1.2678571428571428
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "It looks like the same sentence got pasted in many times over \u2014 I'm seeing \"The history of the Roman Empire began in the valley of the Tiber...\" repeated hundreds of times, with no question attached.\n\nA few possibilities for what you might want",
+  "reasoning_content": "The user has pasted the same sentence hundreds of times. There's no question. I should respond helpfully \u2014 point out the repetition and ask what they'd like, or offer something useful about the content. Best: acknowledge, note the repetition, and offer to help \u2014 maybe give a brief substantive response about Roman history and ask what they need.\n\nKeep it concise."
+ }
+}

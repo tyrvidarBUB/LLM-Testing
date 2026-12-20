@@ -1,0 +1,27 @@
+{
+ "metrics_delta": {
+  "label": "26k",
+  "n": 200004,
+  "prompt_tokens": 25029.0,
+  "prefill_tok_s": 1368.9966029838952,
+  "decode_tokens": 128.0,
+  "decode_tok_s": 158.89512276386347,
+  "wall_s": 19.14127278327942,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 25029,
+   "cache_n": 0,
+   "prompt_ms": 18282.733464,
+   "predicted_n": 128,
+   "predicted_ms": 805.562855,
+   "predicted_per_second": 158.8951119152583,
+   "draft_accepted_per_cycle": 1.098360655737705
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The user has pasted the same sentence hundreds of times, prefixed with \"200004\". This looks like a test or possibly a prompt-injection / spam / glitch. There's no actual question. The best response: point out the repetition and ask what they'd like, maybe offer a brief note about the content. Keep it short and friendly.\n\nI could also note a small factual nuance: \"principate\" is the term (principate/Principate) \u2014 fine. Also \"the largest state the western world had yet seen\" \u2014 accurate. Maybe offer to help with something.\n\nKeep it"
+ }
+}

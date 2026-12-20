@@ -1,0 +1,27 @@
+{
+ "metrics_delta": {
+  "label": "wl-code",
+  "n": 300154,
+  "prompt_tokens": 416.0,
+  "prefill_tok_s": 1156.1921035414052,
+  "decode_tokens": 512.0,
+  "decode_tok_s": 196.36489460517012,
+  "wall_s": 2.9712893962860107,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 416,
+   "cache_n": 0,
+   "prompt_ms": 359.801876,
+   "predicted_n": 512,
+   "predicted_ms": 2607.390738,
+   "predicted_per_second": 196.36489174335634,
+   "draft_accepted_per_cycle": 1.634020618556701
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The user wants a refactored rate limiter with specific requirements. Let me write clean code.\n\nKey design points:\n- `deque` of timestamps per client, monotonic eviction from both ends (left = oldest).\n- No sorting \u2014 timestamps appended in order since `now` is monotonic... but with `time.monotonic()` injected clock, yes monotonic. Actually if the clock is injectable, we should be careful: if a caller injects a wall clock that can jump backwards, the deque could become non-monotonic. I'll note that. Use `time.monotonic` as default.\n- Shared clock source injected: `clock=time.monotonic` parameter, stored as `self._clock`.\n- Per-client overrides via `configure(client_id, max_requests, window_seconds)`.\n- O(1) amortized `allow`: popleft while oldest is outside window.\n- `prune()` drops clients with no live hits.\n- Public API identical: `allow(client_id) -> bool`, `remaining(client_id) -> int`. Plus new `configure` and `prune`.\n\nAlso should avoid `defaultdict` creating empty entries on `remaining()` lookups \u2014 that itself is a small leak (empty lists accumulate). Use plain dict and `.get()`.\n\nLet me write it.\n\n```python\n\"\"\"Sliding-window rate limiter with bounded per-client memory.\"\"\"\n\nfrom __future__ import annotations\n\nimport time\nfrom collections import deque\nfrom typing import Callable, Deque, Dict, Optional\n\n\nclass RateLimiter:\n    \"\"\"Sliding-window rate limiter.\n\n    Public API is unchanged from the original implementation:\n        allow(client_id) -> bool\n        remaining(client_id) -> int\n\n    Additions:\n        configure(client_id, max_requests, window_seconds)\n        prune()\n    \"\"\"\n\n    __slots__ = (\"max_requests\", \"window_seconds\", \"_clock\", \"_hits\", \"_overrides\")\n\n    def __init__(\n        self,\n        max_requests: int = 60,\n        window_seconds: float = 60.0,\n        clock: Callable[[], float] = time.monotonic,\n    ) -> None:\n        self.max_requests = max_requests\n        self.window_seconds = window_seconds\n        self._clock = clock\n        self._hits: Dict[str, Deque[float]] = {}\n        self._overrides: Dict[str, tuple[int,"
+ }
+}

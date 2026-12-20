@@ -78,8 +78,28 @@ decode with thinking on, working prefix cache, dead-flat sustain, thermally
 comfortable (≤88 °C, 156 W of 225 W). Not measured: the mtp0 baseline and prompts
 beyond 49.6k (the 262,144 ceiling is configured, untested end-to-end here).
 
+## DFlash2 follow-up (2026-12-20)
+
+The same card+model now serves with the DFlash2 drafter added (`--mtp auto --dflash`,
+DraftSwitch per cycle). Full write-up in `bench/dflash2-2026-12-20/REPORT-2026-12-20-dflash2.md`;
+harness `bench/dflash2-2026-12-20/dflash_deep.py`, artifacts in `bench/dflash2-2026-12-20/run-2026-12-20/`.
+
+| | MTP-only (12-19) | + DFlash2 (12-20) |
+|---|--:|--:|
+| prefill, sustain | 1,298 flat | 1,264 flat (−2.6%, tap feed) |
+| decode, sustain (prose) | ≈167 | ≈166 (parity — DraftSwitch keeps MTP on prose) |
+| decode, JSON / code / 4k-code | not run | **228.3 / 196.4 / 177.3** tok/s |
+| prefill beyond 49.6k | untested | flat to 96.7k (1,339 @ 96,729 tok) |
+| junction max / power avg / VRAM idle | 88 °C / 156 W / 28.6 GiB | 86 °C / 162 W / 28.95 GiB |
+
+Determinism byte-identical across repeats (incl. a prefix-cache-hit repeat), prefix cache
+unchanged, two parallel streams serialize cleanly on the single slot, 0 request errors.
+Verdict: GO — the drafter is a free upgrade for agent workloads (JSON +47% over prose
+decode, 3.32 drafts/cycle where output is predictable).
+
 ## Artifacts
 
-`bench/` holds everything: `REPORT.md` (full write-up), `deep.py` (harness), and
+`bench/` holds everything: `REPORT.md` (full write-up), `deep.py` (harness),
 `run-2026-12-19/` (sanity, ladder + per-stage response JSON with timings, reuse,
-sustain with per-sample thermal trajectory).
+sustain with per-sample thermal trajectory), and `dflash2-2026-12-20/` (the DFlash2
+round: report, harness, run artifacts, prompt files).

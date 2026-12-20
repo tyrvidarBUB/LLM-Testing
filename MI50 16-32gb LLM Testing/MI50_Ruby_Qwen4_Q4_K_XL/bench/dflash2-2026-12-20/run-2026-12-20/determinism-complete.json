@@ -1,0 +1,89 @@
+[
+ {
+  "name": "arith",
+  "cap": 512,
+  "byte_identical": true,
+  "finish_1": "stop",
+  "finish_2": "stop",
+  "content_len": 3,
+  "reasoning_len": 12,
+  "wall_1_s": 0.19292044639587402,
+  "wall_2_s": 0.07787728309631348,
+  "timings_1": {
+   "prompt_n": 37,
+   "cache_n": 0,
+   "prompt_ms": 86.243206,
+   "predicted_n": 15,
+   "predicted_ms": 66.16891299999999,
+   "predicted_per_second": 226.69255576255273,
+   "draft_accepted_per_cycle": 2.75
+  },
+  "timings_2": {
+   "prompt_n": 1,
+   "cache_n": 36,
+   "prompt_ms": 9.247227,
+   "predicted_n": 15,
+   "predicted_ms": 65.870852,
+   "predicted_per_second": 227.71832372837687,
+   "draft_accepted_per_cycle": 2.75
+  }
+ },
+ {
+  "name": "haiku",
+  "cap": 512,
+  "byte_identical": true,
+  "finish_1": "stop",
+  "finish_2": "stop",
+  "content_len": 74,
+  "reasoning_len": 790,
+  "wall_1_s": 1.6540560722351074,
+  "wall_2_s": 1.5786285400390625,
+  "timings_1": {
+   "prompt_n": 35,
+   "cache_n": 0,
+   "prompt_ms": 86.830892,
+   "predicted_n": 286,
+   "predicted_ms": 1564.3244300000001,
+   "predicted_per_second": 182.8265253135502,
+   "draft_accepted_per_cycle": 1.4869565217391305
+  },
+  "timings_2": {
+   "prompt_n": 1,
+   "cache_n": 34,
+   "prompt_ms": 9.125358,
+   "predicted_n": 286,
+   "predicted_ms": 1567.570772,
+   "predicted_per_second": 182.44790290080758,
+   "draft_accepted_per_cycle": 1.4869565217391305
+  }
+ },
+ {
+  "name": "json12",
+  "cap": 2048,
+  "byte_identical": true,
+  "finish_1": "stop",
+  "finish_2": "stop",
+  "content_len": 2679,
+  "reasoning_len": 322,
+  "wall_1_s": 5.4760026931762695,
+  "wall_2_s": 5.467372417449951,
+  "timings_1": {
+   "prompt_n": 118,
+   "cache_n": 0,
+   "prompt_ms": 144.126218,
+   "predicted_n": 1235,
+   "predicted_ms": 5329.766208999999,
+   "predicted_per_second": 231.7174809496414,
+   "draft_accepted_per_cycle": 3.4424460431654675
+  },
+  "timings_2": {
+   "prompt_n": 1,
+   "cache_n": 117,
+   "prompt_ms": 9.305849,
+   "predicted_n": 1235,
+   "predicted_ms": 5454.518168,
+   "predicted_per_second": 226.41779932925508,
+   "draft_accepted_per_cycle": 3.4424460431654675
+  }
+ }
+]

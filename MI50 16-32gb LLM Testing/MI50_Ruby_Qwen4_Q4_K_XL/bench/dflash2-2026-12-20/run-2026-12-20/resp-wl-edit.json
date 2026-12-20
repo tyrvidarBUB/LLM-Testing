@@ -1,0 +1,27 @@
+{
+ "metrics_delta": {
+  "label": "wl-edit",
+  "n": 300211,
+  "prompt_tokens": 314.0,
+  "prefill_tok_s": 1108.4408120846876,
+  "decode_tokens": 512.0,
+  "decode_tok_s": 187.12301975328356,
+  "wall_s": 3.023050546646118,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 314,
+   "cache_n": 0,
+   "prompt_ms": 283.28071,
+   "predicted_n": 512,
+   "predicted_ms": 2736.167857,
+   "predicted_per_second": 187.12302269399842,
+   "draft_accepted_per_cycle": 1.5909090909090908
+  }
+ },
+ "message": {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "We need to convert to FastAPI router, keeping endpoints and validation identical. Output only the new file content.\n\nKey considerations:\n- Pydantic v1 `validator` vs v2 `field_validator`. The original uses `@validator(\"email\")` which is Pydantic v1. To keep validation identical, I could keep the same style. But FastAPI works with both. Safer: use pydantic v2 `field_validator` with `mode=\"before\"`? Actually original `validator` runs after validation, on the str value. In v2, `field_validator(\"email\")` default mode=\"after\" is equivalent. But if the user is on pydantic v1, `field_validator` doesn't exist. Hmm.\n\nI'll keep it simple and use `field_validator` (Pydantic v2) since FastAPI modern. But maybe mention... no prose allowed. I'll just output the file.\n\nAlso `.dict()` \u2192 `.model_dump()` in v2. To be safe, could use `data.model_dump()`.\n\nEndpoints:\n- POST /users \u2014 body UserIn, returns 201 with the user dict, or 409 {\"error\": \"duplicate\"}.\n- GET /users/{email} \u2014 200 or 404 {\"error\": \"not found\"}.\n- DELETE /users/{email} \u2014 204 empty or 404.\n\nNote: original stores by `data.email` (lowered). GET looks up `USERS.get(email.lower())`. DELETE pops `email.lower()`.\n\nUse APIRouter with responses and JSONResponse for exact status codes. For 204, return Response(status_code=204) with empty body.\n\nAlso need to preserve validation errors \u2192 FastAPI returns 422 automatically for body validation, whereas Flask would raise ValidationError (500). \"Keeping validation identical\" means same model/validation rules. Fine.\n\nLet me write:\n\n```python\nfrom fastapi import APIRouter, Response, status\nfrom fastapi.responses import JSONResponse\nfrom pydantic import BaseModel, Field, field_validator\n\nrouter = APIRouter()\n\n\nclass UserIn(BaseModel):\n    email: str\n    age: int = Field(ge=0, le=150)\n    name: str = Field(min_length=1, max_length=80)\n\n    @field_validator(\"email\")\n   "
+ }
+}

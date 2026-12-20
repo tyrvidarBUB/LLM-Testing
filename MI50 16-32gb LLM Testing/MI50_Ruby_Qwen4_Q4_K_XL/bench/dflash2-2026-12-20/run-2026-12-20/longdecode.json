@@ -1,0 +1,22 @@
+[
+ {
+  "label": "long",
+  "n": 400001,
+  "prompt_tokens": 416.0,
+  "prefill_tok_s": 1205.2702760648424,
+  "decode_tokens": 4096.0,
+  "decode_tok_s": 177.30322001477356,
+  "wall_s": 23.45269513130188,
+  "requests_delta": 1.0,
+  "finish_reason": "length",
+  "timings": {
+   "prompt_n": 416,
+   "cache_n": 0,
+   "prompt_ms": 345.15074899999996,
+   "predicted_n": 4096,
+   "predicted_ms": 23101.66729,
+   "predicted_per_second": 177.30322009152266,
+   "draft_accepted_per_cycle": 1.713717693836978
+  }
+ }
+]

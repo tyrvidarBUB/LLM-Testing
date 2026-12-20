@@ -1,0 +1,18 @@
+{
+ "health": {
+  "status": "ok"
+ },
+ "reply": "391",
+ "pass": true,
+ "wall_s": 0.15763044357299805,
+ "finish_reason": "stop",
+ "timings": {
+  "prompt_n": 37,
+  "cache_n": 0,
+  "prompt_ms": 89.272052,
+  "predicted_n": 15,
+  "predicted_ms": 66.25516900000001,
+  "predicted_per_second": 226.39743021408637,
+  "draft_accepted_per_cycle": 2.75
+ }
+}

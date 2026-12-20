@@ -1,0 +1,29 @@
+{
+ "prompt_file": "run-2026-12-20/prompts/code_prompt.txt",
+ "decode_tokens": 256,
+ "wall_1_s": 1.7564804553985596,
+ "wall_2_s": 1.3889262676239014,
+ "byte_identical": true,
+ "content_len_1": 0,
+ "content_len_2": 0,
+ "timings_1": {
+  "prompt_n": 416,
+  "cache_n": 0,
+  "prompt_ms": 345.132857,
+  "predicted_n": 256,
+  "predicted_ms": 1376.594584,
+  "predicted_per_second": 185.96615370673288,
+  "draft_accepted_per_cycle": 1.3394495412844036
+ },
+ "timings_2": {
+  "prompt_n": 1,
+  "cache_n": 415,
+  "prompt_ms": 9.450028,
+  "predicted_n": 256,
+  "predicted_ms": 1376.136494,
+  "predicted_per_second": 186.0280583475319,
+  "draft_accepted_per_cycle": 1.3394495412844036
+ },
+ "finish_1": "length",
+ "finish_2": "length"
+}
