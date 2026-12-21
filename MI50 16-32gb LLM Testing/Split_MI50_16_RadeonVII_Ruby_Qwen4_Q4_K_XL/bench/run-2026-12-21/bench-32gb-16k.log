@@ -1,0 +1,2 @@
+prefill 16384: 16415 prompt tokens in 12.24 s = 1341.1 tok/s (wall 12.3 s)
+decode solo 128: 128 tokens in 0.73 s = 175.5 tok/s (wall 0.8 s)

@@ -1,0 +1,44 @@
+# split server: fit + health + smoke, 2026-12-21
+g9-server: MTP head: ~/ai/models/qwen4-35b-a3b/mtp-Qwen4-35B-A3B-1207-Q8_0.gguf (found next to the model) | depth 4 (auto: the head file's 3, raised), gap 4 (the head file's), draft vocab 65536 (the head file's), controller off (the head file's settings)
+fit: layer split: K = 23 chosen (G9_SPLIT=0,1:23)
+fit: card 0 (far): weights 12.6 GB + buffers 2.2 GB + KV 7 KiB a token x 65536 tokens: 15.3 of 17.1 GB free
+fit: card 1 (home): weights 12.1 GB + buffers 2.1 GB + KV 8 KiB a token x 65536 tokens: 14.8 of 17.1 GB free
+fit: layer split: most that fits --ctx 325632
+g9: layer split: layers 0-22 on card 0, 23-39 and the head on card 1
+g9-server: qwen4-35b-a3b-ud-q4_k_xl-split-vii-mi50-16 on http://127.0.0.1:<port> (ctx 65536 a slot, 1 slots, mtp 4)
+
+## health
+{"status":"ok"}
+
+## smoke: greedy 17*23= (temp 0)
+{
+    "id": "chatcmpl-6b299b469",
+    "object": "chat.completion",
+    "created": 1797888838,
+    "model": "qwen4-35b-a3b-ud-q4_k_xl-split-vii-mi50-16",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "17 \u00d7 23 = 391.\n\nLet me verify"
+            },
+            "finish_reason": "length"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 16,
+        "total_tokens": 44
+    },
+    "timings": {
+        "prompt_n": 28,
+        "cache_n": 0,
+        "prompt_ms": 82.205685,
+        "predicted_n": 16,
+        "predicted_ms": 62.862514999999995,
+        "predicted_per_second": 254.5237014459253,
+        "draft_accepted_per_cycle": 3.0
+    }
+}

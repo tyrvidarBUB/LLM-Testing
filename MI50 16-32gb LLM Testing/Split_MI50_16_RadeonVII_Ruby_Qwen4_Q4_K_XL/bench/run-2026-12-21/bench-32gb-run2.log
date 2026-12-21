@@ -1,0 +1,2 @@
+prefill 4096: 4128 prompt tokens in 3.11 s = 1327.7 tok/s (wall 3.1 s)
+decode solo 128: 128 tokens in 0.73 s = 175.4 tok/s (wall 0.8 s)
