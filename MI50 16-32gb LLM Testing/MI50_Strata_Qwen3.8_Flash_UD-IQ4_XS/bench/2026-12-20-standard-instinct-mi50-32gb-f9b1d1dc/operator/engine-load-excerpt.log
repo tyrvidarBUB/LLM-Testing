@@ -1,0 +1,52 @@
+# Operator-supplied excerpt, NOT written by the benchmark runner.
+# The runner did not start this engine, so it captured no engine.log. These are the load lines
+# of the engine that served the run, from ~/ai/strata-mi50/strata-ud-iq4_xs-mi50.log, the block
+# that begins with the 2026-12-20 17:32:26 "engine started" line. Home paths rewritten to ~.
+#
+[strata] 2026-12-20 17:32:26 engine started: ~/ai/strata-mi50/build-gfx906/strata --serve --pack ~/ai/Strata-data/packs/unsloth-ud-iq4_xs --native ~/ai/Strata-data/models/unsloth-UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf --expert-profile ~/ai/strata/data/expert-profile.bin --expert-cache auto --prefill auto --spec 4 --spec-min-p 0.5 --mtp ~/ai/Strata-data/mtp/rt --max-context 262144 --kv int8 --ple-io ram --kv-resident 32768 --vision --conversation-cache-mib 0 --pool-workers 17
+strata: gfx906 (MI50 / MI60): 5 exact speed switches on by default (STRATA_GFX906_DEFAULTS=0 turns them off; a switch you set is kept): ATTN_MERGE_V2 GFX906_ATTN_QUERY_SWIZZLE GFX906_ATTN_REDUCE12 VERIFY_QDEDUP GR_NORM_FAST
+strata generate: NVIDIA: --prefill auto may take chunks up to 32768 (STRATA_NV_CHUNK=0 keeps 8192, =16 keeps 16384)
+strata generate: memory guard: limit 125.7 GiB (source: meminfo), current 4.5 GiB, reclaimable cache credited 0.0 GiB; available 121.2 GiB (MemAvailable 121.2 GiB), floor 2560 MiB
+strata generate: PCIe probe: 13.2 GB/s host->device (best of 13.2 13.2 13.2 13.2) -> pcie_frac 0.36 (default 0.55)
+strata generate: CPU expert kernels: AVX-2
+strata generate: native pack: ~/ai/Strata-data/packs/unsloth-ud-iq4_xs experts (largest blob 3.48 MB), token embedding Q8_0 in mapped host memory (644 MiB, 0.5 s)
+strata generate: 1416 MiB of weights loaded from ~/ai/Strata-data/packs/unsloth-ud-iq4_xs in 0.8 s (303 canonical tensors skipped: served natively)
+strata generate: 301 native projection matrices, 2975.00 MiB of weights, in 1.7 s
+strata: the PLE table (26.8 GiB) was not locked in RAM: this program may lock only 15.7 GiB (RLIMIT_MEMLOCK). It still works, with the table's pages faulted in but reclaimable; the lock was measured up to 6% faster in decode (#4671). In a systemd service set LimitMEMLOCK=infinity, elsewhere run `ulimit -l unlimited`
+strata generate: PLE table loaded (not locked) (--ple-io ram) in 9.9 s
+strata generate: profile ~/ai/strata/data/expert-profile.bin: 24576 ranked pairs, built for 24576 slots
+strata generate: KV streaming: 32768 of 262144 cells per QSA layer in VRAM, the K/V in 3.09 GiB of pinned RAM
+strata generate: PLE on, table 320001536 rows of ~/ai/Strata-data/models/unsloth-UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf
+strata mtp: draft layer loaded (Q2_0 S2), 837 MiB of VRAM (experts 675, dense 111), files read in 0.72 s (1094 MiB/s)
+strata generate: experimental native Q6_K head, 521472000 bytes, in 0.2 s
+strata generate: GPU 0: AMD Instinct MI60 / MI50, compute capability 9.0
+strata generate: expert arena read through the file cache (buffered (not Windows))
+strata generate: expert arena: cudaHostRegister PORTABLE ok; MAP_HUGETLB unavailable (needed 28383 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE)
+strata generate: loaded 55.43 GiB at 3.08 GiB/s
+strata generate: GPU host-callback thread started before host-core pinning
+strata cpu pool: warning: 17 CPU expert workers are configured, more than this CPU can use well (the speed stops rising at about 16 workers and the end of each layer waits for every one). Recommended: --pool-workers 16 (or leave it out: the engine picks that by itself). It still runs as configured.
+strata generate: CPU pool tasks/phase: 54 (automatic), participating threads: 18
+strata generate: 17 pool workers on logical processors 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17, the host thread on 0 (draining too) (--host-core first)
+strata generate: CPU workers on logical processors 1-17 (17 workers, one per physical core; host on 0)
+strata aux cpus: threads that are neither pool workers nor the host go to CPUs 18 (off at start; a request's aux_cpus=1 turns it on)
+strata prefill: HIP device 0 gfx906:sramecc+:xnack- - STRATA_HIP_PROMPT_F16=1: the prompt's 16-bit GEMMs run FP16 in and out (rocBLAS is tuned only for that on gfx103x; not bit-identical to the default)
+strata generate: expert cache auto: 25.14 GiB free, 700 MiB reserved (+220 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 10634 slots
+strata generate: expert cache 10638 slots, 23.99 GiB of VRAM; policy is
+strata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality:
+                 bench/results/2026-09-27-cache-parity).
+                 PROFILE, ranked by routing frequency, no eviction.
+strata generate: pre-filled 10638 of 10638 slots from the profile in 2.0 s (12571 MB/s); slot 0 verified
+strata generate: R4 hit path ON - resident experts are computed on the GPU
+strata generate: 17 expert-pool workers + the host thread
+strata generate: session is up (engine 0.1.72)
+strata generate: token graph hit path: 10638 resident experts, decided on the device
+strata: prompt kernels: every chunk runs 48 of 48 layers on the int8 kernels.
+strata serve: prompt chunk auto: 32768 tokens, a 384-slot ring
+strata serve: the prompt path borrows 6021 CUDA0 cache slots (13.59 GiB)
+strata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 404 ms (STRATA_PREFILL_WARM=0 skips)
+strata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)
+strata verify: window up to 12 tokens, 123.5 MiB of device buffers
+strata mtp: draft head over 106299 tokens (212.9 MiB)
+strata serve: PCIe share: start 0.10 from 17 pool workers (assumed 65 GB/s of expert bytes) and the 13.2 GB/s link (was 0.36)
+strata serve: #4870 mid-coverage expert cache (10638 of 24576 slots, 43.3%): adaptive defaults every 4 -> 2, swaps 96 -> 192, decay 0.70 -> 0.92
