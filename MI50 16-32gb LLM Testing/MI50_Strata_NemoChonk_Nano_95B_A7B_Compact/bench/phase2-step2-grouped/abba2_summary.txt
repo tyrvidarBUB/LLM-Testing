@@ -1,0 +1,11 @@
+===== DECODE ABBA (short prompt, gen 1024) =====
+A1 decode 35.47 (grouped_msg=0)
+B1 decode 35.56 (grouped_msg=0)
+B2 decode 35.56 (grouped_msg=0)
+A2 decode 35.44 (grouped_msg=0)
+===== PREFILL ABBA (4K prompt, gen 1) =====
+A1 prefill 82.7 (grouped_msg=0)
+B1 prefill 352.9 (grouped_msg=1)
+B2 prefill 352.9 (grouped_msg=1)
+A2 prefill 82.7 (grouped_msg=0)
+===== DONE =====

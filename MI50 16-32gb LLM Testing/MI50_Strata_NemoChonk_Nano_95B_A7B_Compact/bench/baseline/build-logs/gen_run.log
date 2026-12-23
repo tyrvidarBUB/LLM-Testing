@@ -1,0 +1,15 @@
+[ncx] routing prior: Section 2 strp_prior_f32
+[ncx] Section 1 (4.77 GiB) read sequentially in 0.7s
+[ncx] ARCH AMD Instinct MI60 / MI50 (gfx906): sm_90, 60 SMs, L2 8 MiB, VRAM 32.0 GiB (discrete) -> class unknown, table: unknown class: PRO 6000 defaults [UNMEASURED COPY] | w1 rows/warp 4, w2 passes 4, graphs on (T<=8), scratch 1/8 [16..128] slots, reserve 0.375 GiB, drafting default off, tmax 512, experts float
+[ncx] KV cache: plain allocation
+[ncx] PLAN: context 0.78 + trunk 4.33 + state 0.10 (kv_max 0.08) + scratch 0.55 + experts 23.86 (pool 7664) = 29.62 GiB of budget 30.00 GiB
+[ncx] trunk uploaded: 4.33 GiB in 2.1s
+[ncx] pinned H2D probe: 13.7 GB/s
+[ncx] CPU experts: 16 threads (avx2), misses of decode steps are computed in place from RAM; promotion after 2 misses
+[ncx] Linux HIP TTM pages_limit: capping auto pinned RAM 109.45 -> 53.42 GiB
+[ncx] split miss policy: cpu_max_pinned=8 cpu_max_pageable=8 async_promo=on promo_budget=3 admit_margin=1.00
+[ncx] experts: POOL 11060 exact-size hot slots + 128 scratch x 3.19 MiB (24.66 GiB VRAM), pinned RAM 30.72 GiB, pageable RAM 0.00 GiB, seeded 11060 hot experts in 14.9s
+[ncx] READY: trunk 4.33 GiB + experts 24.66 GiB (pool) + state 0.10 GiB; GPU used 30.00 GiB of 31.98 GiB (plan 29.62 GiB, delta 384 MiB); load 17.0s
+prefill 6 tokens: 0.188s (31.9 tok/s)
+gen: 13125 1046 3339 1460 1327 24996 11205 1320 10188 1413 39749 1569 1327 16708 1044 12528 1044 1413 13051 10223 1398 1327 11693 1046 13125 1460 10540 1476 3644 11256 11463 1044 140680 182055 1044 1413 86076 30327 22840 1046 3339 1460 3216 1263 9838 97780 24938 1044
+decode 48 tokens: 1.357s (35.38 tok/s)

@@ -1,0 +1,7 @@
+=== fdot2+grouped (NCX_WMMA_GEMM=1 NCX_GROUPED=1) x3 ===
+fg1 prefill 351.5 (grouped_msg=1)
+fg2 prefill 352.7 (grouped_msg=1)
+fg3 prefill 353.4 (grouped_msg=1)
+=== grouped-only (NCX_GROUPED=1, bf16 trunk) x1 ===
+gonly prefill 255.4 (grouped_msg=1)
+=== reference (known): baseline 82.7, fdot2-only 91.1 ===

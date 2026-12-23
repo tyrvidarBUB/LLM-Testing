@@ -1,0 +1,36 @@
+[ncx] routing prior: Section 2 strp_prior_f32
+[ncx] Section 1 (4.77 GiB) read sequentially in 0.8s
+[ncx] ARCH AMD Instinct MI60 / MI50 (gfx906): sm_90, 60 SMs, L2 8 MiB, VRAM 32.0 GiB (discrete) -> class unknown, table: unknown class: PRO 6000 defaults [UNMEASURED COPY] | w1 rows/warp 4, w2 passes 4, graphs on (T<=8), scratch 1/8 [16..128] slots, reserve 0.375 GiB, drafting default off, tmax 512, experts float
+[ncx] KV cache: plain allocation
+[ncx] PLAN: context 0.78 + trunk 4.33 + state 0.34 (kv_max 0.31) + scratch 0.45 + experts 23.73 (pool 7622) = 29.62 GiB of budget 30.00 GiB
+[ncx] trunk uploaded: 4.33 GiB in 2.2s
+[ncx] pinned H2D probe: 13.5 GB/s
+[ncx] CPU experts: 16 threads (avx2), misses of decode steps are computed in place from RAM; promotion after 2 misses
+[ncx] Linux HIP TTM pages_limit: capping auto pinned RAM 107.28 -> 53.42 GiB
+[ncx] split miss policy: cpu_max_pinned=8 cpu_max_pageable=8 async_promo=on promo_budget=3 admit_margin=1.00
+[ncx] experts: POOL 11003 exact-size hot slots + 128 scratch x 3.19 MiB (24.53 GiB VRAM), pinned RAM 30.72 GiB, pageable RAM 0.00 GiB, seeded 11003 hot experts in 14.8s
+[ncx] READY: trunk 4.33 GiB + experts 24.53 GiB (pool) + state 0.34 GiB; GPU used 30.00 GiB of 31.98 GiB (plan 29.62 GiB, delta 384 MiB); load 16.9s
+[ncx] grouped prefill experts active (AMD RDNA2 fdot2)
+[bench] prefill 4096 tokens: 9.44s = 433.9 tok/s
+[prof] prefill 4096 tokens (per token):
+[prof] g_pre             0.005 ms/token ( 0.2%)
+[prof] g_in              0.251 ms/token (10.9%)
+[prof] g_fast_pp         0.199 ms/token ( 8.7%)
+[prof] mixer_gdp         0.029 ms/token ( 1.3%)
+[prof] other             0.000 ms/token ( 0.0%)
+[prof] ffn_dense         0.052 ms/token ( 2.3%)
+[prof] pre               0.000 ms/token ( 0.0%)
+[prof] moe_router        0.112 ms/token ( 4.9%)
+[prof] x_prep            0.046 ms/token ( 2.0%)
+[prof] x_w1              0.615 ms/token (26.7%)
+[prof] x_w2              0.596 ms/token (25.9%)
+[prof] x_combine         0.004 ms/token ( 0.2%)
+[prof] moe_experts       0.000 ms/token ( 0.0%)
+[prof] moe_norm_up       0.027 ms/token ( 1.2%)
+[prof] dsa_idx           0.064 ms/token ( 2.8%)
+[prof] dsa_mqa           0.137 ms/token ( 5.9%)
+[prof] mixer_dsa         0.024 ms/token ( 1.0%)
+[prof] ffn_moe_rest      0.141 ms/token ( 6.1%)
+[prof] lastnorm          0.000 ms/token ( 0.0%)
+[prof] total GPU-timed 2.304 ms/token
+forward: T=4096 pos=0 exceeds limits

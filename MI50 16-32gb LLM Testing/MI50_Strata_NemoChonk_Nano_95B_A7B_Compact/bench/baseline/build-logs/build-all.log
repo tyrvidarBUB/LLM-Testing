@@ -1,0 +1,145 @@
+[1/39] Building C object CMakeFiles/ncx_zstd.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/third_party/zstd-dec/common/debug.c.o
+[2/39] Building C object CMakeFiles/ncx_zstd.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/third_party/zstd-dec/common/error_private.c.o
+[3/39] Building C object CMakeFiles/ncx_zstd.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/third_party/zstd-dec/common/zstd_common.c.o
+[4/39] Building C object CMakeFiles/ncx_zstd.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/third_party/zstd-dec/decompress/zstd_ddict.c.o
+[5/39] Building C object CMakeFiles/ncx_zstd.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/third_party/zstd-dec/common/entropy_common.c.o
+[6/39] Building C object CMakeFiles/ncx_zstd.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/third_party/zstd-dec/common/xxhash.c.o
+[7/39] Building C object CMakeFiles/ncx_zstd.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/third_party/zstd-dec/common/fse_decompress.c.o
+[8/39] Building CXX object CMakeFiles/ncx_cpuexp.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_avx512vnni.cpp.o
+[9/39] Building CXX object CMakeFiles/ncx_cpuexp.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_avx2q.cpp.o
+[10/39] Building C object CMakeFiles/ncx_zstd.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/third_party/zstd-dec/decompress/zstd_decompress.c.o
+[11/39] Building CXX object CMakeFiles/ncx.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_peer_hip_stub.cpp.o
+[12/39] Building CXX object CMakeFiles/nc_dbg.dir/nc_dbg.cpp.o
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/hip/nc_dbg.cpp: In function ‘int main(int, char**)’:
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/hip/nc_dbg.cpp:23:22: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+   23 |         cudaSetDevice(i);
+In file included from ~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime.h:49,
+                 from ~/ai/strata-nemochonk-gfx906/upstream-spike/engine/include/strata/hip_compat/cuda_runtime.h:13,
+                 from <command-line>:
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:2405:12: note: in call to ‘hipError_t hipSetDevice(int)’, declared here
+ 2405 | hipError_t hipSetDevice(int deviceId);
+      |            ^~~~~~~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/hip/nc_dbg.cpp:39:23: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+   39 |         if (d) hipFree(d);
+      |                ~~~~~~~^~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:4947:12: note: in call to ‘hipError_t hipFree(void*)’, declared here
+ 4947 | hipError_t hipFree(void* ptr);
+      |            ^~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+[13/39] Linking HIP executable nc_dbg
+[14/39] Building CXX object CMakeFiles/ncx_cpuexp.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_avx2.cpp.o
+[15/39] Building C object CMakeFiles/ncx_zstd.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/third_party/zstd-dec/decompress/zstd_decompress_block.c.o
+[16/39] Building CXX object CMakeFiles/ncx_cpuexp.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_iq_avx2.cpp.o
+[17/39] Building CXX object CMakeFiles/ncx_cpuexp.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_avx512.cpp.o
+[18/39] Building C object CMakeFiles/ncx_zstd.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/third_party/zstd-dec/decompress/huf_decompress.c.o
+[19/39] Linking C static library libncx_zstd.a
+[20/39] Building CXX object CMakeFiles/ncx_cpuexp.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_iq_avx512.cpp.o
+[21/39] Building HIP object CMakeFiles/nc_vmm_probe.dir/nc_vmm_probe.cu.o
+[22/39] Linking HIP executable nc_vmm_probe
+[23/39] Building CXX object CMakeFiles/ncx.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_pack.cpp.o
+[24/39] Building CXX object CMakeFiles/ncx_cpu_expert_test.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_pack.cpp.o
+[25/39] Building CXX object CMakeFiles/ncx_cpu_expert_test.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp.o
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp: In function ‘int main(int, char**)’:
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp:410:17: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  410 |         cudaFree(d_slabs); cudaFree(d_tab); cudaFree(d_ids); cudaFree(d_z); cudaFree(d_e8p);
+In file included from ~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime.h:49,
+                 from ~/ai/strata-nemochonk-gfx906/upstream-spike/engine/include/strata/hip_compat/cuda_runtime.h:13,
+                 from <command-line>:
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:4947:12: note: in call to ‘hipError_t hipFree(void*)’, declared here
+ 4947 | hipError_t hipFree(void* ptr);
+      |            ^~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp:410:36: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  410 |         cudaFree(d_slabs); cudaFree(d_tab); cudaFree(d_ids); cudaFree(d_z); cudaFree(d_e8p);
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:4947:12: note: in call to ‘hipError_t hipFree(void*)’, declared here
+ 4947 | hipError_t hipFree(void* ptr);
+      |            ^~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp:410:53: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  410 |         cudaFree(d_slabs); cudaFree(d_tab); cudaFree(d_ids); cudaFree(d_z); cudaFree(d_e8p);
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:4947:12: note: in call to ‘hipError_t hipFree(void*)’, declared here
+ 4947 | hipError_t hipFree(void* ptr);
+      |            ^~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp:410:70: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  410 |         cudaFree(d_slabs); cudaFree(d_tab); cudaFree(d_ids); cudaFree(d_z); cudaFree(d_e8p);
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:4947:12: note: in call to ‘hipError_t hipFree(void*)’, declared here
+ 4947 | hipError_t hipFree(void* ptr);
+      |            ^~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp:410:85: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  410 |         cudaFree(d_slabs); cudaFree(d_tab); cudaFree(d_ids); cudaFree(d_z); cudaFree(d_e8p);
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:4947:12: note: in call to ‘hipError_t hipFree(void*)’, declared here
+ 4947 | hipError_t hipFree(void* ptr);
+      |            ^~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp:411:17: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  411 |         cudaFree(sc.zp); cudaFree(sc.zh); cudaFree(sc.h); cudaFree(sc.a); cudaFree(sc.y);
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:4947:12: note: in call to ‘hipError_t hipFree(void*)’, declared here
+ 4947 | hipError_t hipFree(void* ptr);
+      |            ^~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp:411:34: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  411 |         cudaFree(sc.zp); cudaFree(sc.zh); cudaFree(sc.h); cudaFree(sc.a); cudaFree(sc.y);
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:4947:12: note: in call to ‘hipError_t hipFree(void*)’, declared here
+ 4947 | hipError_t hipFree(void* ptr);
+      |            ^~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp:411:51: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  411 |         cudaFree(sc.zp); cudaFree(sc.zh); cudaFree(sc.h); cudaFree(sc.a); cudaFree(sc.y);
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:4947:12: note: in call to ‘hipError_t hipFree(void*)’, declared here
+ 4947 | hipError_t hipFree(void* ptr);
+      |            ^~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp:411:67: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  411 |         cudaFree(sc.zp); cudaFree(sc.zh); cudaFree(sc.h); cudaFree(sc.a); cudaFree(sc.y);
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:4947:12: note: in call to ‘hipError_t hipFree(void*)’, declared here
+ 4947 | hipError_t hipFree(void* ptr);
+      |            ^~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert_test.cpp:411:83: warning: ignoring returned value of type ‘hipError_t’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  411 |         cudaFree(sc.zp); cudaFree(sc.zh); cudaFree(sc.h); cudaFree(sc.a); cudaFree(sc.y);
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:4947:12: note: in call to ‘hipError_t hipFree(void*)’, declared here
+ 4947 | hipError_t hipFree(void* ptr);
+      |            ^~~~~~~
+~/ai/rocm-gfx906/root/opt/rocm/core-10.0/include/hip/hip_runtime_api.h:410:3: note: ‘hipError_t’ declared here
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+[26/39] Building CXX object CMakeFiles/ncx_cpuexp.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_cpu_expert.cpp.o
+[27/39] Linking CXX static library libncx_cpuexp.a
+[28/39] Building HIP object CMakeFiles/nc_lbench.dir/nc_lbench.cu.o
+[29/39] Linking HIP executable nc_lbench
+[30/39] Building CXX object CMakeFiles/ncx.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_vision_img.cpp.o
+[31/39] Building CXX object CMakeFiles/ncx.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_vision_cpu.cpp.o
+[32/39] Building HIP object CMakeFiles/ncx.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_vision.cu.o
+[33/39] Building CXX object CMakeFiles/strata-nemochonk.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/nc_main.cpp.o
+[34/39] Linking HIP executable strata-nemochonk-pr
+[35/39] Building HIP object CMakeFiles/ncx.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_main.cu.o
+[36/39] Building HIP object CMakeFiles/ncx.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_kernels.cu.o
+[37/39] Linking HIP executable strata-nemochonk
+[38/39] Building HIP object CMakeFiles/ncx_cpu_expert_test.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/ncx/ncx_kernels.cu.o
+[39/39] Linking HIP executable ncx_cpu_expert_test
+BUILD_ALL_EXIT: 0

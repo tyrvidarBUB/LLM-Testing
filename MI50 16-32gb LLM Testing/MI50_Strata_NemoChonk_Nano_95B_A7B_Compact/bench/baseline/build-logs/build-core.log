@@ -1,0 +1,4 @@
+[1/3] Building CXX object CMakeFiles/nemochonk_core.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/spec/suffix_drafter.cpp.o
+[2/3] Building HIP object CMakeFiles/nemochonk_core.dir~/ai/strata-nemochonk-gfx906/upstream-spike/engine/src/nemochonk/nc_engine.cu.o
+[3/3] Linking HIP static library libnemochonk_core.a
+ninja exit: 0

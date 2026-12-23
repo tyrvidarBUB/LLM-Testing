@@ -1,0 +1,186 @@
+diff --git a/engine/include/strata/hip_compat/intrinsics.hpp b/engine/include/strata/hip_compat/intrinsics.hpp
+index d8db8d9..3e27ad3 100644
+--- a/engine/include/strata/hip_compat/intrinsics.hpp
++++ b/engine/include/strata/hip_compat/intrinsics.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+-// CUDA device intrinsics used by Strata kernels on supported wave32 HIP targets.
++// CUDA device intrinsics used by Strata kernels on wave32 HIP targets (RDNA2/3/4) and the
++// MI50 / MI60 logical-wave32-on-wave64 path (gfx906).
+ // This header is included only from the HIP cuda_runtime compatibility shim.
+ #if defined(__HIPCC__)
+ #include <hip/hip_version.h>
+@@ -25,6 +26,10 @@ __device__ __forceinline__ int dp4a(int a, int b, int c) {
+     // both packed operands signed to preserve CUDA __dp4a semantics; keep the
+     // portable path for other HIP compilers/targets.
+     return __builtin_amdgcn_sudot4(true, a, true, b, c, false);
++#elif defined(__gfx906__) && __has_builtin(__builtin_amdgcn_sdot4) && !defined(STRATA_MI50_SCALAR_DP4A)
++    // MI50 / MI60 (gfx906): native signed dot4 (v_dot4_i32_i8), wrapping accumulator (no saturation).
++    // The dot is per-lane, so the logical-wave32-on-wave64 split needs no special handling here.
++    return __builtin_amdgcn_sdot4(a, b, c, false);
+ #elif (defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__)) && __has_builtin(__builtin_amdgcn_sdot4)
+     // RDNA2 has no sudot4 (that is gfx11+), but it has the plain signed v_dot4_i32_i8 (dot1-insts): the same
+     // signed x signed byte products accumulated modulo 2^32, no clamp.
+@@ -91,7 +96,8 @@ __device__ __forceinline__ int vcmpne4(int a, int b) {
+ }
+ 
+ // CUDA's mask argument describes participating lanes. The current kernel set uses full
+-// wave32 masks; reject future partial-mask use instead of silently dropping its semantics.
++// logical wave32 masks, including width-8 subgroups; HIP's width parameter keeps each group
++// separate on physical wave64. Reject future partial-mask use instead of silently dropping its semantics.
+ __device__ __forceinline__ void require_full_wave_mask(uint32_t mask) {
+     if (mask != 0xffffffffu) __builtin_trap();
+ }
+@@ -133,12 +139,26 @@ __device__ __forceinline__ T shfl_sync(uint32_t mask, T value, int source_lane,
+ 
+ __device__ __forceinline__ unsigned ballot_sync(uint32_t mask, int predicate) {
+     require_full_wave_mask(mask);
++#if defined(__gfx906__)
++    // One physical wave64 contains two independent CUDA-shaped logical warps.
++    // HIP ballot returns 64 bits: the upper half must not reuse the lower half's votes.
++    // Use the linear workgroup index, not threadIdx.x (kernels also launch 2D/3D blocks).
++    const unsigned linear = threadIdx.x + blockDim.x * (threadIdx.y + blockDim.y * threadIdx.z);
++    return static_cast<unsigned>(__ballot(predicate) >> (linear & 32u));
++#else
+     return static_cast<unsigned>(__ballot(predicate));
++#endif
+ }
+ 
+ __device__ __forceinline__ int any_sync(uint32_t mask, int predicate) {
+     require_full_wave_mask(mask);
++#if defined(__gfx906__)
++    // Logical wave32: only this half-warp's 32 lanes count, not the whole physical wave64.
++    // Route through ballot_sync so the gfx906 half-shift applies (raw __any would OR both halves).
++    return ballot_sync(mask, predicate) != 0u ? 1 : 0;
++#else
+     return __any(predicate);
++#endif
+ }
+ 
+ // Exact wave32 emulation of CUDA's __match_any_sync(0xffffffffu, value).
+diff --git a/engine/src/nemochonk/ncx/ncx_expert_grouped.inc b/engine/src/nemochonk/ncx/ncx_expert_grouped.inc
+index 9410609..f9d62d2 100644
+--- a/engine/src/nemochonk/ncx/ncx_expert_grouped.inc
++++ b/engine/src/nemochonk/ncx/ncx_expert_grouped.inc
+@@ -308,12 +308,12 @@ static bool launch_expert_pairs_grouped(const ExpDesc* tab, const int* d_ids, co
+ #if defined(STRATA_USE_HIP)
+     const int hip_gen = hip_grouped_arch_gen();
+     const bool hip_use_i8 = (hip_gen == 11 || hip_gen == 12) && g_grouped_i8 > 0 && sc.aq != nullptr && sc.as != nullptr;
+-    const bool hip_use_r2 = (hip_gen == 10);
++    const bool hip_use_r2 = (hip_gen == 10 || hip_gen == 9);  // gfx906 (Vega, gen 9) reuses the RDNA2 r2 fdot2/sdot4 grouped path (hip_compat logical-wave32-on-wave64)
+     // RDNA2 (gfx103x): zero-spill fdot2 (64x16) is default (RX 6700 XT A/B: 317.8 vs 313.8 tok/s, golden 97.28% vs 96.77%);
+     // NCX_R2_SDOT4=1 selects the 8-row v_dot4_i32_i8 (sdot4) grouped prefill kernel.
+     static const int r2_sdot4_env = std::getenv("NCX_R2_SDOT4") ? std::atoi(std::getenv("NCX_R2_SDOT4")) : 0;
+     const bool hip_use_r2_sdot4 = hip_use_r2 && (r2_sdot4_env != 0) && sc.aq != nullptr && sc.as != nullptr;
+-    if (hip_gen != 10 && hip_gen != 11 && hip_gen != 12) return false;
++    if (hip_gen != 10 && hip_gen != 9 && hip_gen != 11 && hip_gen != 12) return false;
+     { static bool said = false; if (!said) { said = true;
+         std::fprintf(stderr, "[ncx] grouped prefill experts active (%s)\n",
+                      hip_use_r2_sdot4 ? "AMD RDNA2 sdot4" : (hip_use_r2 ? "AMD RDNA2 fdot2" : (hip_use_i8 ? "AMD INT8 WMMA" : "AMD f16 WMMA"))); } }
+diff --git a/engine/src/nemochonk/ncx/ncx_expert_grouped_hip.inc b/engine/src/nemochonk/ncx/ncx_expert_grouped_hip.inc
+index ccd8a95..317d2bb 100644
+--- a/engine/src/nemochonk/ncx/ncx_expert_grouped_hip.inc
++++ b/engine/src/nemochonk/ncx/ncx_expert_grouped_hip.inc
+@@ -78,6 +78,7 @@ static int hip_grouped_arch_gen() {
+         if (std::strncmp(g, "gfx120", 6) == 0) gen = 12;
+         else if (std::strncmp(g, "gfx11", 5) == 0) gen = 11;
+         else if (std::strncmp(g, "gfx103", 6) == 0) gen = 10;
++        else if (std::strncmp(g, "gfx906", 6) == 0) gen = 9;  // Vega gfx906: reuses the RDNA2 fdot2/sdot4 grouped path via hip_compat logical-wave32-on-wave64
+         else gen = -1;
+     } else {
+         gen = -1;
+@@ -675,7 +676,7 @@ __global__ void __launch_bounds__(256, 2) k_expert_w1_r2(
+     const int* __restrict__ wl_s, const int* __restrict__ wl_c, const int* __restrict__ ng,
+     const __nv_bfloat16* __restrict__ zb, const uint8_t* __restrict__ e8p, int K10,
+     float* __restrict__ h) {
+-#if defined(__HIP_DEVICE_COMPILE__) && (defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__))
++#if defined(__HIP_DEVICE_COMPILE__) && (defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__) || defined(__gfx906__))
+     using v2f16 = _Float16 __attribute__((ext_vector_type(2)));
+     constexpr int ROWS = 4096, COLS = 768;
+     const int it = blockIdx.y;
+@@ -761,7 +762,7 @@ __global__ void __launch_bounds__(256, 2) k_expert_w2_r2(
+     const ExpDesc* __restrict__ tab, const int* __restrict__ order, const int* __restrict__ wl_e,
+     const int* __restrict__ wl_s, const int* __restrict__ wl_c, const int* __restrict__ ng,
+     const float* __restrict__ abuf, const uint8_t* __restrict__ e8p, float* __restrict__ y) {
+-#if defined(__HIP_DEVICE_COMPILE__) && (defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__))
++#if defined(__HIP_DEVICE_COMPILE__) && (defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__) || defined(__gfx906__))
+     using v2f16 = _Float16 __attribute__((ext_vector_type(2)));
+     constexpr int ROWS = 768, COLS = 4096, KT = 512;
+     const int it = blockIdx.y;
+@@ -846,7 +847,7 @@ __global__ void __launch_bounds__(256, 2) k_expert_w1_r2_sdot4(
+     const int* __restrict__ wl_s, const int* __restrict__ wl_c, const int* __restrict__ ng,
+     const __nv_bfloat16* __restrict__ zb, const uint8_t* __restrict__ e8p, int K10,
+     float* __restrict__ h) {
+-#if defined(__HIP_DEVICE_COMPILE__) && (defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__))
++#if defined(__HIP_DEVICE_COMPILE__) && (defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__) || defined(__gfx906__))
+     constexpr int ROWS = 4096, COLS = 768, GM = 8, RW = 2;
+     const int it = (int)blockIdx.y;
+     if (it >= *ng) return;
+@@ -962,7 +963,7 @@ __global__ void __launch_bounds__(256, 2) k_expert_w2_r2_sdot4(
+     const int* __restrict__ wl_s, const int* __restrict__ wl_c, const int* __restrict__ ng,
+     const int8_t* __restrict__ aq, const float* __restrict__ asc, const uint8_t* __restrict__ e8p,
+     float* __restrict__ y) {
+-#if defined(__HIP_DEVICE_COMPILE__) && (defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__))
++#if defined(__HIP_DEVICE_COMPILE__) && (defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__) || defined(__gfx906__))
+     constexpr int ROWS = 768, COLS = 4096, KT = 512, GM = 8, RW = 2;
+     const int it = (int)blockIdx.y;
+     if (it >= *ng) return;
+diff --git a/engine/src/nemochonk/ncx/ncx_hip_gemm.cuh b/engine/src/nemochonk/ncx/ncx_hip_gemm.cuh
+index b724c5f..6fa6c30 100644
+--- a/engine/src/nemochonk/ncx/ncx_hip_gemm.cuh
++++ b/engine/src/nemochonk/ncx/ncx_hip_gemm.cuh
+@@ -18,7 +18,9 @@
+ #define NCX_HIP_HAVE_I8_WMMA 1
+ #endif
+ 
+-#if defined(__HIP_DEVICE_COMPILE__) && (defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__))
++// gfx906 (Vega, MI50/MI60) has v_dot2_f32_f16 (fdot2) and v_dot4_i32_i8 (sdot4) but no WMMA; it reuses the
++// RDNA2 fdot2 trunk GEMM below. Opt-in at runtime via NCX_WMMA_GEMM=1 (the default path stays the dequant+bf16 one).
++#if defined(__HIP_DEVICE_COMPILE__) && (defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__) || defined(__gfx906__))
+ #define NCX_HIP_HAVE_FDOT2 1
+ #endif
+ 
+@@ -715,7 +717,7 @@ static float* g_asc = nullptr;
+ static _Float16* g_xh = nullptr;
+ static size_t g_ah_cap = 0, g_asc_cap = 0, g_xh_cap = 0;
+ static int g_gemm_wmma_on = 0;  // controlled by arch table / NCX_WMMA_GEMM
+-static int g_hip_arch_gen = 0;  // 12 = RDNA4, 11 = RDNA3/3.5, 10 = RDNA2
++static int g_hip_arch_gen = 0;  // 12 = RDNA4, 11 = RDNA3/3.5, 10 = RDNA2, 9 = gfx906 (Vega, reuses the RDNA2 fdot2 path)
+ 
+ static int hip_arch_gen() {
+     if (g_hip_arch_gen != 0) return g_hip_arch_gen;
+@@ -727,6 +729,7 @@ static int hip_arch_gen() {
+         if (g.rfind("gfx120", 0) == 0) g_hip_arch_gen = 12;
+         else if (g.rfind("gfx11", 0) == 0) g_hip_arch_gen = 11;
+         else if (g.rfind("gfx103", 0) == 0) g_hip_arch_gen = 10;
++        else if (g.rfind("gfx906", 0) == 0) g_hip_arch_gen = 9;  // Vega gfx906: fdot2 (v_dot2_f32_f16) is present, wave-agnostic GEMM
+         else g_hip_arch_gen = -1;
+     } else {
+         g_hip_arch_gen = -1;
+@@ -770,7 +773,7 @@ static bool launch_hip_gemm_impl(
+         }
+         return true;
+     }
+-    if (gen == 10) {
++    if (gen == 10 || gen == 9) {  // RDNA2 fdot2 path; gfx906 (Vega, gen 9) reuses it: k_hip_xh_f16 prep + k_gemm_fdot2_64_r2 (v_dot2_f32_f16)
+         const size_t need_h = (size_t)M * K * sizeof(_Float16);
+         if (need_h > g_xh_cap) {
+             if (g_xh) cudaFree(g_xh);
+diff --git a/engine/src/nemochonk/ncx/ncx_kernels.cu b/engine/src/nemochonk/ncx/ncx_kernels.cu
+index 0c98929..86cf61f 100644
+--- a/engine/src/nemochonk/ncx/ncx_kernels.cu
++++ b/engine/src/nemochonk/ncx/ncx_kernels.cu
+@@ -649,7 +649,11 @@ int g_w1r = 4, g_w2p = 4;  // launch shapes from the arch table (ncx_arch.hpp)
+ int g_expert_int8 = 0;      // int8 activations + dp4a expert kernels (arch table / NCX_EXPERT_INT8)
+ 
+ void set_grouped_dp4a(int mode) { g_grouped_dp4a = mode; }
+-void set_grouped_prefill(bool on) { g_grouped_on = on ? 1 : 0; }
++void set_grouped_prefill(bool on) {
++    // NCX_GROUPED=1 forces grouped-expert prefill on regardless of the arch table (opt-in lane; e.g. the gfx906 fdot2/sdot4 grouped path).
++    static const int force = std::getenv("NCX_GROUPED") ? std::atoi(std::getenv("NCX_GROUPED")) : 0;
++    g_grouped_on = (on || force != 0) ? 1 : 0;
++}
+ void set_grouped_i8(int mode) { g_grouped_i8 = mode; }
+ void set_bw_experts(bool on) {
+     g_bw_on = 0;

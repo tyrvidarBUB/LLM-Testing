@@ -1,0 +1,21 @@
+[ncx] routing prior: Section 2 strp_prior_f32
+[ncx] Section 1 (4.77 GiB) read sequentially in 0.7s
+[ncx] ARCH AMD Instinct MI60 / MI50 (gfx906): sm_90, 60 SMs, L2 8 MiB, VRAM 32.0 GiB (discrete) -> class unknown, table: unknown class: PRO 6000 defaults [UNMEASURED COPY] | w1 rows/warp 4, w2 passes 4, graphs on (T<=8), scratch 1/8 [16..128] slots, reserve 0.375 GiB, drafting default off, tmax 512, experts float
+[ncx] KV cache: plain allocation
+[ncx] PLAN: context 0.78 + trunk 4.33 + state 0.35 (kv_max 0.31) + scratch 0.45 + experts 22.65 (pool 7276) = 29.62 GiB of budget 30.00 GiB
+[ncx] trunk uploaded: 4.33 GiB in 2.0s
+[ncx] pinned H2D probe: 13.5 GB/s
+[ncx] CPU experts: 16 threads (avx2), misses of decode steps are computed in place from RAM; promotion after 2 misses
+[ncx] Linux HIP TTM pages_limit: capping auto pinned RAM 107.28 -> 53.42 GiB
+[ncx] split miss policy: cpu_max_pinned=8 cpu_max_pageable=8 async_promo=on promo_budget=3 admit_margin=1.00
+[ncx] experts: POOL 10516 exact-size hot slots + 128 scratch x 3.19 MiB (23.45 GiB VRAM), pinned RAM 30.72 GiB, pageable RAM 0.00 GiB, seeded 10516 hot experts in 14.9s
+[ncx] READY: trunk 4.33 GiB + experts 23.45 GiB (pool) + state 0.34 GiB; GPU used 28.92 GiB of 31.98 GiB (plan 29.62 GiB, delta -720 MiB); load 17.0s
+[ncx] routing prior: Section 2 strp_prior_f32
+[ncx] DMTP-5 loaded: 512/512 experts (939.0 MiB, top_k=10, rmode=0), 2b proxy 32768+512 (30.5 MiB), INT8 KV ring W=8192 (4.1 MiB), zero-history gdp_commit (32 GDP layers, 9.0 MiB), total delta 1098.0 MiB (1.072 GiB) in 0.4s
+[ncx] spec2: concurrent CPU miss compute ON (set NCX_SPEC_CPU=0 for GPU-only bit-identity)
+SPEC2 capitals           plain 256 tok 7.192s (35.6 t/s) | spec 256 tok 7.884s (32.5 t/s) x0.91 | identical YES (prefix 256/256) | cycles 230 tau 1.11 plain-cycles 219 | pred used 0 0/0 | look used 4 20/25 (tries 223 found 80 long-enough 80 meanL 7.4) | mtp used 7 5/12
+SPEC2 python             plain 113 tok 3.137s (36.0 t/s) | spec 113 tok 3.208s (35.2 t/s) x0.98 | identical YES (prefix 113/113) | cycles 109 tau 1.03 plain-cycles 108 | pred used 0 0/0 | look used 0 0/0 (tries 109 found 16 long-enough 16 meanL 5.6) | mtp used 1 3/3
+SPEC2 list               plain  40 tok 1.093s (36.6 t/s) | spec 256 tok 7.343s (34.9 t/s) x0.95 | identical NO (prefix 22/256) | cycles 251 tau 1.02 plain-cycles 248 | pred used 0 0/0 | look used 0 0/0 (tries 250 found 21 long-enough 21 meanL 5.3) | mtp used 3 4/5
+SPEC2 explain            plain 256 tok 7.168s (35.7 t/s) | spec 256 tok 7.347s (34.8 t/s) x0.98 | identical NO (prefix 50/256) | cycles 250 tau 1.02 plain-cycles 247 | pred used 0 0/0 | look used 0 0/0 (tries 249 found 9 long-enough 9 meanL 3.7) | mtp used 3 5/6
+SPEC2 TOTAL plain 35.8 tok/s, spec 34.2 tok/s (x0.96); outputs identical for 2 of 4 prompts; window cost ms: T1=28.33(820) T2=84.85(4) T3=115.91(5) T4=141.13(2) T8=244.18(2) 
+SPEC2 CYCLES 840 (plain 822), tau 1.04, draft 0.13 ms/cycle, verify 30.55 ms/cycle

@@ -1,0 +1,11 @@
+===== DECODE ABBA (short prompt, gen 1024) =====
+A1 decode 35.45
+B1 decode 35.41
+B2 decode 35.40
+A2 decode 35.45
+===== PREFILL ABBA (4K prompt, gen 1) =====
+A1 prefill 82.7
+B1 prefill 91.1
+B2 prefill 91.1
+A2 prefill 82.8
+===== DONE =====

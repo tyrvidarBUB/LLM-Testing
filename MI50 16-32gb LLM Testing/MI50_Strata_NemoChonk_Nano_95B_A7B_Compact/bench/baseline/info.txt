@@ -1,0 +1,13 @@
+[ncx] routing prior: Section 2 strp_prior_f32
+file:        ~/ai/Strata-data/models/nemochonk-nano-95b-a7b/NemoChonk-Nano-95B-A7B-Compact.strata
+format:      NemoChonk .strata v3.1 (profile 0)
+size:        35.53 GiB
+section 0:   0.000 GiB
+section 1:   4.766 GiB
+section 2:   0.050 GiB
+section 3:   0.000 GiB
+section 4:   30.717 GiB
+section 5:   0.000 GiB
+tensors:     805
+moe layers:  28
+experts:     512 per layer (14336 slabs)
