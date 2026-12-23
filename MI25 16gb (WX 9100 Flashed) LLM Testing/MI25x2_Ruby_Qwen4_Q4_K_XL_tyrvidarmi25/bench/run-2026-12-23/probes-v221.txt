@@ -1,0 +1,3 @@
+--- 16k probe ---
+prefill 16384: 16414 prompt tokens in 17.22 s = 953.1 tok/s (wall 17.4 s)
+decode solo 8: 8 tokens in 0.06 s = 140.1 tok/s (wall 0.2 s)

@@ -1,0 +1,7 @@
+--- LATEST ENGINE (c013e63, docker): 3 rounds ---
+prefill 4096: 4129 prompt tokens in 3.47 s = 1188.6 tok/s (wall 3.6 s)
+decode solo 128: 128 tokens in 0.80 s = 160.4 tok/s (wall 1.0 s)
+prefill 4096: 4128 prompt tokens in 3.22 s = 1282.0 tok/s (wall 3.3 s)
+decode solo 128: 128 tokens in 0.78 s = 163.6 tok/s (wall 0.9 s)
+prefill 4096: 4129 prompt tokens in 3.22 s = 1280.4 tok/s (wall 3.2 s)
+decode solo 128: 128 tokens in 0.78 s = 163.9 tok/s (wall 1.1 s)

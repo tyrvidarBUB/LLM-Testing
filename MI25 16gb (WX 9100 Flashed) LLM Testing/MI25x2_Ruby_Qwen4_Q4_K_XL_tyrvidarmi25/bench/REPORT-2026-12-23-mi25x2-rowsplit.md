@@ -138,6 +138,45 @@ par — and this stack also serves chat + API + vision, not a bare bench.
   fits with the head (host KV would grow to ~3.4 GB a slot; untested here
   against the 15 GB RAM ceiling).
 
+## A/B: latest engine (`c013e63`) — same day, after the record above
+
+The latest engine (branch `gfx900-mi25` HEAD `c013e63`, Wave 11 / v2.2.1
+sync) was built on the box in the repo's ROCm 6.3.4 container
+(`mi25-kit/Dockerfile.build`, 198/198 targets) and benchmarked against the
+Dec-17 production build with the same harness, model, and machine.
+
+**It cannot run natively.** The container build links ROCm 6.3.4 sonames
+(`librocblas.so.4`, `libamdhip64.so.6`, `libgomp.so.1`); the custom Strata
+SDK on this box is 6.4-generation (`.so.5` / `.so.7`). The Dec-17 binary,
+built against that SDK, is the only one that runs natively. The latest engine
+runs via the container (`~/run-ruby-qwen4-mi25-docker.sh`, adapted from
+`mi25-kit/run-ruby-docker.sh` without the TTY flag); the image's rocBLAS
+does carry gfx900 tensile kernels (128 files, flat layout).
+
+| Config | Prefill @4k | Prefill @16k | Decode 128 |
+|---|--:|--:|--:|
+| **Dec-17 native, `G9_RSPLIT=0,1` (production)** | **1287.5** | 1277.6 | **160.6** |
+| Latest, container, `G9_RSPLIT=0,1` | 1250.3 | 953.1 | 162.6 |
+| Latest, container, `G9_SPLIT=1,0` (layer split, K=23 auto) | 1153.7 | **1429.7** | 103.0 |
+
+- Latest + RSPLIT: decode ties (+1.2 %, noise), 4k prefill ties (runs 2–3:
+  1281.2; run 1 was 1188.6 warm-up), but **16k prefill regresses −25 %**
+  (953.1 vs 1277.6).
+- Latest + layer split (the manifest's pick for this machine): 16k prefill
+  is the best figure seen on this box (**+12 %** vs production), but decode
+  **collapses −37 %** (103.0) — per-layer cross-card traffic is hostile on
+  the MI25s' 256 MB CPU window, which is exactly what the row split exists
+  to avoid (same reason the `tyrvidarai` run script uses `G9_RSPLIT`).
+- Smoke `17*23=391` PASS on both latest configs; ready times ~40–75 s.
+
+**Verdict: production stays on the Dec-17 native row-split build.** The
+latest engine offers no win anywhere on this machine for the interactive
+profile (decode is the binding metric); its layer-split 16k-prefill edge is
+a niche trade (−37 % decode) and is available on demand via
+`G9_SPLIT=1,0 ~/run-ruby-qwen4-mi25-docker.sh`. Raw logs:
+`run-2026-12-23/rounds-v221.txt`, `probes-v221.txt`,
+`rounds-v221-split.txt`, `probes-v221-split.txt`.
+
 ## Caveats
 
 - The engine is the Dec-17 binary; a latest-engine (`c013e63`, Wave 11 /

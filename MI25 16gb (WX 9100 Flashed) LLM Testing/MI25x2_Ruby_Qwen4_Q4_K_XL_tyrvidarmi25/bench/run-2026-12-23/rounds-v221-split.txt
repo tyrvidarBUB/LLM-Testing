@@ -1,0 +1,5 @@
+--- LATEST ENGINE, G9_SPLIT=1,0 layer split ---
+prefill 4096: 4130 prompt tokens in 3.73 s = 1106.0 tok/s (wall 3.9 s)
+decode solo 128: 128 tokens in 1.25 s = 102.7 tok/s (wall 1.8 s)
+prefill 4096: 4129 prompt tokens in 3.44 s = 1201.4 tok/s (wall 3.5 s)
+decode solo 128: 128 tokens in 1.24 s = 103.2 tok/s (wall 1.5 s)
