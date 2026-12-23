@@ -1,0 +1,7 @@
+--- 16k prefill probe ---
+prefill 16384: 16416 prompt tokens in 12.85 s = 1277.6 tok/s (wall 13.2 s)
+decode solo 8: 8 tokens in 0.06 s = 143.7 tok/s (wall 0.2 s)
+--- parallel 4 ---
+prefill 512: 541 prompt tokens in 0.46 s = 1173.9 tok/s (wall 0.6 s)
+decode solo 128: 128 tokens in 0.79 s = 162.1 tok/s (wall 0.9 s)
+decode 4 concurrent x128: 512 tokens in 3.96 s = 129.3 tok/s aggregate

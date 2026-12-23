@@ -6,6 +6,7 @@ projects and benchmark runs for one card family.
 ## MI25 16gb (WX 9100 Flashed) LLM Testing — GFX900
 Instinct MI25 / WX 9100-flashed (gfx900) builds and benchmarks.
 - `MI25_Ruby_Qwen4_GFX900/` — Qwen4-35B-A3B UD-Q4_K_XL Ruby speed run on two MI25s @ 170 W
+- `MI25x2_Ruby_Qwen4_Q4_K_XL_tyrvidarmi25/` — Qwen4-35B-A3B UD-Q4_K_XL on two MI25s (WX9100 flashed) in the **second box** (`tyrvidarmi25`, Ryzen 7 3700X, 15 GB RAM): Ruby row-split **serving stack** (chat + OpenAI API on the house LAN), Dec-17 `g9-server`, host KV ctx 65536, MTP auto → depth 6 — prefill **1287.5 tok/s @4k** (1277.6 @16k, flat), decode **160.6** with MTP / **109.4** off (**+47 %**), engine max ctx 250880, VRAM 14.9 of 17.2 GB; vs the Dec-14 speed run on the same cards: decode +11 %, MTP decode +28 % — `bench/REPORT-2026-12-23-mi25x2-rowsplit.md` + `bench/run-2026-12-23/`
 - `MI25_Inkling2_Mini_Build/` — Inkling 2 Mini SQv2-20 gfx900 build (2× MI25)
 - `MI25_Bonsai_GFX900/` — gfx900 HIP build of Prism llama.cpp + Bonsai 2.5 27B on one MI25
 - `MI25_Qwen3.8_Flash_Build/` — Qwen3.8 Flash Next IQ3_S build (2× MI25)
