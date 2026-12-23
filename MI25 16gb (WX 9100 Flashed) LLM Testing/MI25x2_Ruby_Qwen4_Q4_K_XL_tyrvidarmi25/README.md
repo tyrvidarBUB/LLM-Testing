@@ -1,7 +1,7 @@
 # MI25×2 row split — Ruby Qwen4-35B-A3B UD-Q4_K_XL on tyrvidarmi25
 
 Qwen4-35B-A3B UD-Q4_K_XL on two 16 GB Instinct MI25s (WX9100 VBIOS flashed,
-gfx900) in a **second machine** (`tyrvidarmi25`, <redacted-ip> — the box the
+gfx900) in a **second machine** (`tyrvidarmi25` — the box the
 two MI25s moved to from `tyrvidarai` on 2026-12-21), as a Ruby **row split**
 (`G9_RSPLIT=0,1`) serving stack: chat page + OpenAI API on the house LAN,
 host KV, ctx 65536, MTP depth 6 auto.

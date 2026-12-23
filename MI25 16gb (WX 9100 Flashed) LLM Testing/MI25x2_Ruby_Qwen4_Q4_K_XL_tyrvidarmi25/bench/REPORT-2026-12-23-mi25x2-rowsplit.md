@@ -10,7 +10,7 @@ host KV, ctx 65536, and MTP depth 6 auto. First bench of the box after its
 
 | | |
 |---|---|
-| Host | `tyrvidarmi25`, <redacted-ip>, Linux Mint 27 (kernel 7.0.0-56-generic) |
+| Host | `tyrvidarmi25` (LAN address redacted), Linux Mint 27 (kernel 7.0.0-56-generic) |
 | CPU | AMD Ryzen 7 3700X (8c/16t, Zen+, AVX2 — no AVX-512) | *Note B350-f Motherboard, 3.0 PCIE 8x & PCIE 4x sadly on the split but clearly not a bottleneck*
 | RAM | 15 GB (host KV is 0.9 GB a slot at ctx 65536 — comfortable) |
 | Cards | Two Instinct MI25, PCI `0000:0b:00.0` and `0000:0e:00.0`, PCI ID `1002:6861`, 16 GB HBM2, gfx900, WX9100 VBIOS flashed |
@@ -67,9 +67,10 @@ jumps to ctx 1560576, VRAM 14.2 of 17.2 GB.
   appended to each prompt so the prefix cache cannot zero the delta; prompts
   built from repo docs (~4k / ~16k tokens), verified against `/tokenize`,
   temperature 0.
-- Run from `tyrvidarai` against `http://<redacted-ip>:<port>` — the chat-UI
-  proxy in front of the loopback engine (`:<port>`). The rates come from
-  engine-side counters, so the proxy hop does not enter the figures.
+- Run from `tyrvidarai` against the box's chat-UI proxy (LAN address and
+  port redacted for this public repo) in front of the loopback engine. The
+  rates come from engine-side counters, so the proxy hop does not enter the
+  figures.
 - Three timed rounds of `--pp 4096 --tg 128` (plus one warm-up probe,
   excluded from the means), one `--pp 16384 --tg 8`, one `--pp 512 --tg 128
   --par 4`.
@@ -127,11 +128,12 @@ par — and this stack also serves chat + API + vision, not a bare bench.
 
 ## Serving
 
-- Chat page: `http://<redacted-ip>:<port>/` · API: `http://<redacted-ip>:<port>/v1`
-  (OpenAI-compatible, no API key; ufw allows <port>/tcp from `<redacted-subnet>`
-  only) · model id `qwen4-35b-a3b-ud-q4_k_xl`
-- The engine itself stays loopback (`127.0.0.1:<port>`) by design; the UI
-  process proxies `/v1`, `/health`, `/metrics`, `/tokenize`.
+- Chat page and API on the box's LAN address (redacted for this public
+  repo): the chat UI proxies an OpenAI-compatible `/v1` — no API key, and
+  ufw restricts the serving port to the house subnet only · model id
+  `qwen4-35b-a3b-ud-q4_k_xl`
+- The engine itself stays loopback by design; the UI process proxies
+  `/v1`, `/health`, `/metrics`, `/tokenize`.
 - The model is a reasoner: responses carry `reasoning_content` before
   `content`.
 - Raise the context with `CTX=` in the run script — the engine says 250880
