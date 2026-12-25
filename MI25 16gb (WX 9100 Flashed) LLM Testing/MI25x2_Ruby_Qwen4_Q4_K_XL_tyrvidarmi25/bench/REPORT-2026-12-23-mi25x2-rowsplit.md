@@ -11,7 +11,7 @@ host KV, ctx 65536, and MTP depth 6 auto. First bench of the box after its
 | | |
 |---|---|
 | Host | `tyrvidarmi25` (LAN address redacted), Linux Mint 27 (kernel 7.0.0-56-generic) |
-| CPU | AMD Ryzen 7 3700X (8c/16t, Zen+, AVX2 — no AVX-512) | *Note B350-f Motherboard, 3.0 PCIE 8x & PCIE 4x sadly on the split but clearly not a bottleneck*
+| CPU | AMD Ryzen 7 3700X (8c/16t, Zen 2, AVX2 — no AVX-512) | *Note B350-f Motherboard, 3.0 PCIE 8x & PCIE 4x sadly on the split but clearly not a bottleneck*
 | RAM | 15 GB (host KV is 0.9 GB a slot at ctx 65536 — comfortable) |
 | Cards | Two Instinct MI25, PCI `0000:0b:00.0` and `0000:0e:00.0`, PCI ID `1002:6861`, 16 GB HBM2, gfx900, WX9100 VBIOS flashed |
 | Display card | Radeon WX7100 (`06:00.0`, gfx803) — **not enumerated by kfd/ROCm**; never an LLM device. `rocminfo` lists exactly the two MI25s, so `HIP_VISIBLE_DEVICES=0,1` |
