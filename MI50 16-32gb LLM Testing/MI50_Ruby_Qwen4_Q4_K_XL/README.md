@@ -4,6 +4,9 @@ Ruby gfx906 v2.1.3 evaluation of Qwen4-35B-A3B Unsloth UD-Q4_K_XL on the 32 GB M
 prefill/decode ladder to 49.6k prompt tokens, prefix cache, 5-min sustained load,
 thermals, and MTP depth-4 draft acceptance. Full write-up in `bench/REPORT.md`.
 
+**Update 2026-12-26:** v2.2.0 server-probe round (prefill to 255k, decode at
+~80-token and 16k context, TTFT) — `bench/REPORT-v2.2.0-2026-12-26.md`.
+
 | | |
 |---|---|
 | Card | AMD Instinct MI50 32 GB, PCI `0000:10:00.0`, 34342961152 bytes VRAM, gfx906 |

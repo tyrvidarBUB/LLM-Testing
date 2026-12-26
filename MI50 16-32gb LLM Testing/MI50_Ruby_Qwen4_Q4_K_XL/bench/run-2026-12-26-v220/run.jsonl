@@ -1,0 +1,28 @@
+{"t": "01:30:01", "stage": "cooldown", "junction_gpu0": 53.0}
+{"t": "01:30:01", "stage": "cooldown-wait", "junction_gpu0": 52.0}
+{"t": "01:31:21", "stage": "cooldown-done", "junction_gpu0": 28.0}
+{"t": "01:32:13", "probe": "pp4096", "run": null, "prompt_tokens_sent": 7, "engine_prompt_tokens": 63594, "engine_prefill_tps": 1351.8, "engine_decode_tps": 3083.18, "engine_gen_tokens": 1, "wall_s": 47.15, "usage": {"prompt_tokens": 63594, "completion_tokens": 1, "total_tokens": 63595}}
+{"t": "01:35:56", "probe": "pp16384", "run": null, "prompt_tokens_sent": 7, "engine_prompt_tokens": 255206, "engine_prefill_tps": 1235.5, "engine_decode_tps": 3004.81, "engine_gen_tokens": 1, "wall_s": 206.86, "usage": {"prompt_tokens": 255206, "completion_tokens": 1, "total_tokens": 255207}}
+{"t": "01:36:12", "probe": "tg128", "run": null, "prompt_tokens_sent": 7, "engine_prompt_tokens": 923, "engine_prefill_tps": 1368.2, "engine_decode_tps": 189.3, "engine_gen_tokens": 128, "ttft_s": 0.679, "gen_tokens": 53, "wall_s": 1.35, "client_decode_tps": 78.41}
+{"t": "01:36:30", "probe": "tg512", "run": null, "prompt_tokens_sent": 7, "engine_prompt_tokens": 1, "engine_prefill_tps": 96.7, "engine_decode_tps": 235.47, "engine_gen_tokens": 512, "ttft_s": 0.015, "gen_tokens": 132, "wall_s": 2.19, "client_decode_tps": 60.7}
+{"t": "01:36:47", "probe": "tg512", "run": null, "prompt_tokens_sent": 7, "engine_prompt_tokens": 1, "engine_prefill_tps": 97.1, "engine_decode_tps": 235.28, "engine_gen_tokens": 512, "ttft_s": 0.015, "gen_tokens": 131, "wall_s": 2.19, "client_decode_tps": 60.2}
+{"t": "01:37:03", "probe": "tg128", "run": null, "prompt_tokens_sent": 7, "engine_prompt_tokens": 1, "engine_prefill_tps": 101.9, "engine_decode_tps": 187.65, "engine_gen_tokens": 128, "ttft_s": 0.015, "gen_tokens": 53, "wall_s": 0.7, "client_decode_tps": 77.71}
+{"t": "01:40:45", "probe": "pp16384", "run": null, "prompt_tokens_sent": 7, "engine_prompt_tokens": 255206, "engine_prefill_tps": 1234.9, "engine_decode_tps": 3038.31, "engine_gen_tokens": 1, "wall_s": 206.93, "usage": {"prompt_tokens": 255206, "completion_tokens": 1, "total_tokens": 255207}}
+{"t": "01:41:47", "probe": "pp4096", "run": null, "prompt_tokens_sent": 7, "engine_prompt_tokens": 63594, "engine_prefill_tps": 1357.2, "engine_decode_tps": 2985.25, "engine_gen_tokens": 1, "wall_s": 46.94, "usage": {"prompt_tokens": 63594, "completion_tokens": 1, "total_tokens": 63595}}
+{"t": "01:41:57", "stage": "done", "junction_gpu0": 48.0}
+{"t": "01:46:18", "stage": "cooldown", "junction_gpu0": 67.0}
+{"t": "01:46:18", "stage": "cooldown-wait", "junction_gpu0": 65.0}
+{"t": "01:46:38", "stage": "cooldown-wait", "junction_gpu0": 51.0}
+{"t": "01:46:58", "stage": "cooldown-wait", "junction_gpu0": 43.0}
+{"t": "01:48:19", "stage": "cooldown-done", "junction_gpu0": 31.0}
+{"t": "01:48:27", "probe": "pp4096", "run": null, "prompt_tokens_sent": 4186, "engine_prompt_tokens": 4208, "engine_prefill_tps": 1325.8, "engine_decode_tps": 3086.42, "engine_gen_tokens": 1, "wall_s": 3.19, "usage": {"prompt_tokens": 4208, "completion_tokens": 1, "total_tokens": 4209}}
+{"t": "01:48:55", "probe": "pp16384", "run": null, "prompt_tokens_sent": 17094, "engine_prompt_tokens": 17116, "engine_prefill_tps": 1368.3, "engine_decode_tps": 2935.13, "engine_gen_tokens": 1, "wall_s": 12.53, "usage": {"prompt_tokens": 17116, "completion_tokens": 1, "total_tokens": 17117}}
+{"t": "01:49:10", "probe": "tg128", "run": null, "prompt_tokens_sent": 62, "engine_prompt_tokens": 84, "engine_prefill_tps": 678.1, "engine_decode_tps": 220.76, "engine_gen_tokens": 128, "ttft_s": 0.127, "gen_tokens": 42, "wall_s": 0.71, "client_decode_tps": 72.47}
+{"t": "01:49:28", "probe": "tg512", "run": null, "prompt_tokens_sent": 60, "engine_prompt_tokens": 82, "engine_prefill_tps": 671.5, "engine_decode_tps": 193.81, "engine_gen_tokens": 512, "ttft_s": 0.124, "gen_tokens": 200, "wall_s": 2.77, "client_decode_tps": 75.71}
+{"t": "01:49:59", "probe": "tg512c16k", "run": null, "prompt_tokens_sent": 16713, "engine_prompt_tokens": 16735, "engine_prefill_tps": 1367.3, "engine_decode_tps": 160.41, "engine_gen_tokens": 512, "ttft_s": 12.277, "gen_tokens": 254, "wall_s": 15.47, "client_decode_tps": 79.58}
+{"t": "01:50:29", "probe": "tg512c16k", "run": null, "prompt_tokens_sent": 16463, "engine_prompt_tokens": 16485, "engine_prefill_tps": 1363.5, "engine_decode_tps": 160.57, "engine_gen_tokens": 486, "ttft_s": 12.125, "gen_tokens": 237, "wall_s": 15.15, "client_decode_tps": 78.31}
+{"t": "01:50:46", "probe": "tg512", "run": null, "prompt_tokens_sent": 59, "engine_prompt_tokens": 81, "engine_prefill_tps": 678.8, "engine_decode_tps": 201.72, "engine_gen_tokens": 512, "ttft_s": 0.122, "gen_tokens": 197, "wall_s": 2.66, "client_decode_tps": 77.61}
+{"t": "01:51:02", "probe": "tg128", "run": null, "prompt_tokens_sent": 62, "engine_prompt_tokens": 84, "engine_prefill_tps": 686.5, "engine_decode_tps": 236.52, "engine_gen_tokens": 128, "ttft_s": 0.125, "gen_tokens": 36, "wall_s": 0.67, "client_decode_tps": 66.53}
+{"t": "01:51:29", "probe": "pp16384", "run": null, "prompt_tokens_sent": 16380, "engine_prompt_tokens": 16402, "engine_prefill_tps": 1363.0, "engine_decode_tps": 3115.26, "engine_gen_tokens": 1, "wall_s": 12.07, "usage": {"prompt_tokens": 16402, "completion_tokens": 1, "total_tokens": 16403}}
+{"t": "01:51:47", "probe": "pp4096", "run": null, "prompt_tokens_sent": 4094, "engine_prompt_tokens": 4116, "engine_prefill_tps": 1343.2, "engine_decode_tps": 3066.54, "engine_gen_tokens": 1, "wall_s": 3.08, "usage": {"prompt_tokens": 4116, "completion_tokens": 1, "total_tokens": 4117}}
+{"t": "01:51:57", "stage": "done", "junction_gpu0": 36.0}
